@@ -29,7 +29,7 @@ watch(open, (value) => {
 
 const closeMenu = () => { open.value = false }
 
-const isActive = (to: string) => to === '/' ? route.path === '/' && !route.hash : route.path === to
+const isActive = (to: string) => to === '/' ? route.path === '/' : route.path === to || route.path.startsWith(to + '/')
 const { data: studioVisibility } = useStudioContent()
 const visibleLinks = computed(() => navLinks.filter(link => !studioVisibility.value?.hiddenPages?.includes(link.to)))
 </script>
@@ -48,12 +48,13 @@ const visibleLinks = computed(() => navLinks.filter(link => !studioVisibility.va
           :to="link.to"
           class="nav__link"
           :class="{ 'is-active': isActive(link.to) }"
+          :aria-current="isActive(link.to) ? 'page' : undefined"
         >
           {{ link.label }}
         </NuxtLink>
       </nav>
 
-      <NuxtLink v-if="!studioVisibility?.hiddenPages?.includes('/reserver')" to="/reserver" class="btn header__cta">Réserver</NuxtLink>
+      <NuxtLink v-if="!studioVisibility?.hiddenPages?.includes('/reserver')" to="/reserver" class="btn header__cta" :class="{ 'is-active': isActive('/reserver') }" :aria-current="isActive('/reserver') ? 'page' : undefined">Contacter</NuxtLink>
 
       <button
         class="burger"
@@ -82,8 +83,8 @@ const visibleLinks = computed(() => navLinks.filter(link => !studioVisibility.va
             {{ link.label }}
           </NuxtLink>
         </nav>
-        <NuxtLink v-if="!studioVisibility?.hiddenPages?.includes('/reserver')" to="/reserver" class="btn btn--solid menu__cta" @click="closeMenu">
-          Réserver votre date
+        <NuxtLink v-if="!studioVisibility?.hiddenPages?.includes('/reserver')" to="/reserver" class="btn menu__cta" :class="{ 'is-active': isActive('/reserver') }" :aria-current="isActive('/reserver') ? 'page' : undefined" @click="closeMenu">
+          Contacter
           <UiArrowIcon />
         </NuxtLink>
       </div>
@@ -297,4 +298,13 @@ const visibleLinks = computed(() => navLinks.filter(link => !studioVisibility.va
     box-sizing: border-box;
   }
 }
+/* Navigation : aplat doré au survol et sur la page active. */
+.nav__link { padding: 10px 12px; border-radius: 0; transition: background-color .25s, color .25s; }
+.nav__link::after { display: none; }
+.nav__link:hover, .nav__link:focus-visible, .nav__link.is-active,
+.menu__link:hover, .menu__link:focus-visible, .menu__link[aria-current='page'],
+.header__cta:hover, .header__cta:focus-visible, .header__cta.is-active,
+.menu__cta:hover, .menu__cta:focus-visible, .menu__cta.is-active { background: #dbb87e; color: #111110; }
+.menu__link { padding-inline: 12px; transition: background-color .25s, color .25s; }
+.header__cta, .menu__cta { border-radius: 0; transition: background-color .25s, color .25s; }
 </style>
