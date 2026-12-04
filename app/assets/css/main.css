@@ -422,3 +422,12 @@ html.ed-pending #contenu { opacity: 0; animation: ed-reveal 0s linear 1.2s forwa
 @media (min-width: 1200px) {
   .container { width: min(calc(100% - 2 * clamp(48px, 5vw, 100px)), 1720px); max-width: none; }
 }
+
+/* Le menu NuxtLink conserve ses styles même si son identifiant de scope change. */
+.header .nav__link { font-family: var(--font-ui); font-size: .7rem; font-weight: 400; letter-spacing: .12em; text-transform: uppercase; color: #fff; padding: 10px 12px; border-radius: 0; transition: background-color .25s, color .25s; }
+.header .nav__link::after { display: none; }
+.header .nav__link:hover, .header .nav__link:focus-visible, .header .nav__link.is-active,
+.header .menu__link:hover, .header .menu__link:focus-visible, .header .menu__link[aria-current="page"],
+.header .header__cta:hover, .header .header__cta:focus-visible, .header .header__cta.is-active,
+.header .menu__cta:hover, .header .menu__cta:focus-visible, .header .menu__cta.is-active { background-color: #dbb87e; color: #111110; }
+.header .menu__link { padding-inline: 12px; text-transform: uppercase; transition: background-color .25s, color .25s; }
