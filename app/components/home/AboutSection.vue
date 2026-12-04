@@ -75,6 +75,10 @@ import { photos, promises, site } from '~/data/site'
   margin: 0;
 }
 
+@media (min-width: 1200px) {
+  .about__text .lead { max-width: 100%; }
+}
+
 .about__sign {
   display: flex;
   align-items: center;
