@@ -5,7 +5,7 @@ import { eventsOnDate, bookingStatus } from '~/data/agenda'
 import { ChevronLeft, ChevronRight, CalendarDays } from 'lucide-vue-next'
 
 useSeoMeta({
-  title: 'Réserver un DJ set',
+  title: 'Contacter — Réserver un DJ set',
   description: `Réservez ${site.name} pour votre club, votre soirée ou votre événement privé : indiquez votre date, votre lieu et vos envies, je vous réponds rapidement.`
 })
 
@@ -82,7 +82,7 @@ const submit = async () => {
   <div>
     <UiPageHero
       eyebrow=""
-      title="Réserver un DJ set"
+      title="Contacter"
       intro="Choisissez une date et présentez votre événement."
     />
 
