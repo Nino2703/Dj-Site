@@ -13,7 +13,7 @@ export const site = {
   signature: 'NINO ARANGIO',
   legal: { name: 'Antonino Arangio', status: 'Entrepreneur individuel (EI)', siren: '984 850 610', siret: '984 850 610 00010', ape: '9329Z — Autres activités récréatives et de loisirs', address: '5 impasse Sainte-Marguerite, 44800 Saint-Herblain', startDate: '21 février 2024' },
   // À COMPLÉTER
-  email: 'contact@djnino.fr',
+    email: 'contact@ninoarangio.com',
   phone: '06 00 00 00 00',
   phoneHref: '+33600000000',
   zone: 'France & Sicile',
