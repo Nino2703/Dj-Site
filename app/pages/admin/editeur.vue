@@ -123,8 +123,8 @@ if (import.meta.client) {
 // ── Pages & aperçu ──
 const pages = [
   { name: 'Accueil', path: '/' }, { name: 'Présentation', path: '/presentation' }, { name: 'Prestations', path: '/prestations' },
-  { name: 'Expériences', path: '/experience' }, { name: 'Mixes', path: '/mixes' }, { name: 'Agenda', path: '/agenda' },
-  { name: 'Réserver', path: '/reserver' }, { name: 'Contact', path: '/contact' }, { name: 'Mentions légales', path: '/mentions-legales' }
+  { name: 'Suivre', path: '/experience' }, { name: 'Écouter', path: '/mixes' }, { name: 'Agenda', path: '/agenda' },
+  { name: 'Contacter', path: '/reserver' }, { name: 'Contact', path: '/contact' }, { name: 'Mentions légales', path: '/mentions-legales' }
 ]
 const pagePath = ref('/')
 const pageKey = computed(() => normalizePath(pagePath.value))
