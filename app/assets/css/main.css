@@ -417,3 +417,8 @@ html.ed-pending #contenu { opacity: 0; animation: ed-reveal 0s linear 1.2s forwa
 .ed-split { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(24px, 5vw, 72px); align-items: center; width: 100%; }
 .ed-split > div { display: grid; gap: 20px; justify-items: start; }
 @media (max-width: 760px) { .ed-split { grid-template-columns: 1fr; } }
+
+/* Écrans larges : conserver une marge régulière et plus généreuse en surface utile. */
+@media (min-width: 1200px) {
+  .container { width: min(calc(100% - 2 * clamp(48px, 5vw, 100px)), 1720px); max-width: none; }
+}
