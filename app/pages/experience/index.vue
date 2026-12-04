@@ -2,7 +2,7 @@
 import { photos } from '~/data/site'
 import { experienceCategories, type ExperienceCategory } from '~/data/experiences'
 import { ArrowUpRight, ArrowDown } from 'lucide-vue-next'
-useSeoMeta({title:'Expériences — Journal événementiel',description:'Retrouvez les événements, collaborations et reportages musicaux de NINO ARANGIO.'})
+useSeoMeta({title:'Suivre — Expériences et journal événementiel',description:'Retrouvez les événements, collaborations et reportages musicaux de NINO ARANGIO.'})
 const {data:studio}=await useStudioContent()
 const publicExperiences=computed(()=>[...(studio.value?.stories||[])].sort((a,b)=>b.date.localeCompare(a.date)))
 const category=ref<ExperienceCategory|'all'>('all')
@@ -16,7 +16,7 @@ const visible=computed(()=>publicExperiences.value.filter(e=>(category.value==='
     <div class="journal-hero__image"><UiPhoto :src="photos.club.src" alt="Ambiance de club, visuel d’illustration" sizes="100vw" :widths="[480,800,1200,1600]" loading="eager" fetchpriority="high"/></div>
     <div class="container journal-intro">
       <span class="eyebrow journal-label">Le journal</span>
-      <h1 class="display">Expériences<span>.</span></h1>
+      <h1 class="display">Suivre<span>.</span></h1>
       <p class="journal-tagline">Des moments uniques, des souvenirs en musique.</p>
       <p class="lead">Les lieux, les rencontres et les ambiances qui rythment mon parcours musical.</p>
       <a href="#journal" class="journal-scroll">Explorer les expériences <ArrowDown :size="17" :stroke-width="1.5"/></a>
