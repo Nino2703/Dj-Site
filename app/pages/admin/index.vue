@@ -15,7 +15,7 @@ async function persist(){if(!loaded.value||busy.value||conflicted.value)return f
 const active=ref('dashboard'), mobileMenu=ref(false), device=ref('desktop'), feedback=ref('')
 const title=computed(()=>sections.find(s=>s.id===active.value)?.label)
 function navigate(id:string){active.value=id;mobileMenu.value=false;feedback.value=''}
-const pageList=[{name:'Accueil',path:'/'},{name:'Présentation',path:'/presentation'},{name:'Prestations',path:'/prestations'},{name:'Expériences',path:'/experience'},{name:'Mixes',path:'/mixes'},{name:'Agenda',path:'/agenda'},{name:'Réserver',path:'/reserver'}]
+const pageList=[{name:'Accueil',path:'/'},{name:'Présentation',path:'/presentation'},{name:'Prestations',path:'/prestations'},{name:'Suivre',path:'/experience'},{name:'Écouter',path:'/mixes'},{name:'Agenda',path:'/agenda'},{name:'Contacter',path:'/reserver'}]
 const hiddenPages=ref<string[]>([])
 function togglePage(path:string){if(path==='/')return;hiddenPages.value=hiddenPages.value.includes(path)?hiddenPages.value.filter(p=>p!==path):[...hiddenPages.value,path];unsaved.value=true;feedback.value='Visibilité modifiée. Enregistrez pour publier.'}
 const page=ref(pageList[0]!)
