@@ -42,8 +42,8 @@ export const navLinks = [
   { label: 'Accueil', to: '/' },
   { label: 'Présentation', to: '/presentation' },
   { label: 'Prestations', to: '/prestations' },
-  { label: 'Expériences', to: '/experience' },
-  { label: 'Mixes', to: '/mixes' },
+  { label: 'Suivre', to: '/experience' },
+  { label: 'Écouter', to: '/mixes' },
   { label: 'Agenda', to: '/agenda' }
 ]
 
