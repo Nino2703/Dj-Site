@@ -64,12 +64,14 @@ async function nativeShare(e:AgendaEvent) {
   try { if(navigator.share) await navigator.share(data); else await copyShare(e) } catch(err) { if((err as Error).name!=='AbortError') shareFeedback.value='Partage indisponible. Utilisez les autres options.' }
 }
 onMounted(()=>{const e=upcoming.value.find(e=>e.id===route.query.event && e.visibility==='public'); if(e) void openEvent(e)})
+const references = ['Le Récif', 'Les Nantais', 'Praja', 'Les Krapados']
+const referencesPaused = ref(false)
 </script>
 <template>
   <div>
-    <UiPageHero eyebrow="Prochaines dates" title="Agenda" intro="Les prochaines dates et vos demandes de réservation." />
+    <UiPageHero eyebrow="Prochaines dates" title="Agenda" intro="Retrouvez les prochaines dates de Nino et les lieux où partager un moment en musique." />
     <section class="section agenda">
-      <div class="container agenda__grid">
+      <div class="container agenda__grid" :class="{ 'agenda__grid--details': selected }">
         <div>
           
           <h2 class="display title-lg">Prochaines dates</h2>
@@ -82,7 +84,7 @@ onMounted(()=>{const e=upcoming.value.find(e=>e.id===route.query.event && e.visi
             </button>
           </div>
         </div>
-        <div ref="panel" tabindex="-1" class="agenda__panel" @keydown.esc="closeEvent">
+        <div v-if="selected" ref="panel" tabindex="-1" class="agenda__panel" @keydown.esc="closeEvent">
           <template v-if="selected">
             <button class="close" type="button" aria-label="Fermer les détails" @click="closeEvent"><X :size="20"/></button>
             <figure v-if="selected.image && selected.visibility==='public'" class="event-cover"><UiPhoto :src="selected.image" alt="Ambiance musicale, photographie illustrative" :widths="[320,640,960]" sizes="(max-width: 900px) 90vw, 420px" /><figcaption>Photo illustrative · Unsplash</figcaption></figure>
@@ -103,15 +105,23 @@ onMounted(()=>{const e=upcoming.value.find(e=>e.id===route.query.event && e.visi
             </template>
             <p v-else>Cette prestation est réservée aux invités. Les informations privées ne sont pas diffusées.</p>
           </template>
-          <template v-else>
-            
-            
-            <h2 class="display title-lg">Réserver un DJ set</h2>
-            <p class="lead">Établissements, événements professionnels et soirées privées.</p>
-            <NuxtLink to="/reserver" class="btn booking">Voir les disponibilités<UiArrowIcon/></NuxtLink>
-            <small>Réservation sur confirmation.</small>
-          </template>
+          
         </div>
+      </div>
+    </section>
+    <section class="section venue-references" aria-labelledby="venue-references-title">
+      <div class="container">
+        <span class="eyebrow">Références</span>
+        <h2 id="venue-references-title" class="display title-lg">Ils lui ont fait confiance.</h2>
+        <p>Une sélection de lieux où Nino a partagé sa passion pour la musique.</p>
+        <div class="venue-window" :class="{ 'is-paused': referencesPaused }">
+          <div class="venue-track">
+            <ul v-for="group in 2" :key="group" class="venue-group" :aria-hidden="group === 2 ? 'true' : undefined">
+              <li v-for="venue in references" :key="venue">{{ venue }}</li>
+            </ul>
+          </div>
+        </div>
+        <button type="button" class="venue-pause" :aria-pressed="referencesPaused" @click="referencesPaused = !referencesPaused">{{ referencesPaused ? 'Reprendre le défilement' : 'Mettre en pause' }}</button>
       </div>
     </section>
     <dialog ref="shareDialog" class="share-dialog" aria-labelledby="share-heading" @close="shareTrigger?.focus()" @click.self="closeShare">
@@ -142,4 +152,6 @@ onMounted(()=>{const e=upcoming.value.find(e=>e.id===route.query.event && e.visi
 .date:has(.date__thumb){grid-template-columns:60px 76px minmax(0,1fr) 18px}.date__thumb{aspect-ratio:4/3;overflow:hidden}.date__thumb :deep(img),.event-cover :deep(img){width:100%;height:100%;object-fit:cover;filter:grayscale(1)}.event-cover{margin:0;position:relative;aspect-ratio: 2.8/1;overflow:hidden;background:#151515}.event-cover figcaption{position:absolute;bottom:0;right:0;background:#000c;color:#fff;font-size:.65rem;padding:3px 7px}.close{z-index:2;background:#000;border-radius:50%}.info{flex-wrap:wrap}.info small{font-size:.7rem}@media(max-width:420px){.date:has(.date__thumb){grid-template-columns:48px 56px minmax(0,1fr) 14px;gap:8px}}
 
 .share{background:transparent;border:0;border-bottom:1px solid var(--line);padding:10px 0;color:var(--gold);text-transform:none;letter-spacing:0;font-size:.85rem;justify-content:flex-start}.share:hover{background:none;color:#fff}.share-dialog{width:min(440px,calc(100% - 24px));max-height:calc(100dvh - 32px);overflow:auto;background:#111;color:#fff;border:1px solid rgba(219,184,126,.38);padding:0;border-radius:10px}.share-dialog::backdrop{background:rgba(0,0,0,.76)}.share-content{position:relative;padding:22px;display:grid;gap:14px}.share-content h2{margin:0;font-size:1.35rem;font-weight:500}.share-close{position:absolute;top:10px;right:10px;width:44px;height:44px;display:grid;place-items:center;background:none;border:0;color:#dbb87e}.share-preview{border:1px solid var(--line);overflow:hidden;border-radius:5px}.share-image{aspect-ratio:1200/630;background:#222}.share-image img{width:100%;height:100%;object-fit:cover}.share-summary{display:grid;gap:4px;padding:13px;font-size:.85rem}.share-summary strong{font-family:var(--font-display);font-size:1.05rem;font-weight:500}.share-summary small{color:var(--muted)}.share-summary p{margin:4px 0;font-size:.8rem;line-height:1.5}.share-options{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}.share-options button,.share-options a{display:grid;justify-items:center;align-content:center;gap:6px;min-height:60px;font-size:.7rem;background:none;border:1px solid var(--line);color:#fff;border-radius:4px}.share-options svg{color:#dbb87e}.share-options button:hover,.share-options a:hover{border-color:#dbb87e}.share-url{width:100%;min-width:0;background:#080808;border:1px solid var(--line);padding:10px;color:#ccc;font:inherit;font-size:.75rem}.share-content>small{font-size:.75rem;color:#dbb87e}@media(max-width:400px){.share-content{padding:16px}.share-options{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.agenda__grid:not(.agenda__grid--details){grid-template-columns:minmax(0,1fr)}
+.venue-references{border-top:1px solid var(--line);padding-block:clamp(36px,6vw,80px);overflow:hidden;text-align:center}.venue-references h2{margin:12px 0;color:var(--gold)}.venue-references p{color:var(--muted);margin:0 0 28px}.venue-window{overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);border-block:1px solid var(--line);padding-block:28px}.venue-track{display:flex;width:max-content;animation:venue-scroll 24s linear infinite}.venue-group{display:flex;align-items:center;gap:clamp(40px,7vw,110px);margin:0;padding:0 clamp(40px,7vw,110px) 0 0;list-style:none;flex:none}.venue-group li{font-family:var(--font-display);font-size:clamp(1.1rem,2.5vw,2rem);white-space:nowrap;color:var(--cream);letter-spacing:.05em}.venue-window:hover .venue-track,.venue-window.is-paused .venue-track{animation-play-state:paused}.venue-pause{margin-top:16px;background:none;border:0;color:var(--muted);text-decoration:underline;cursor:pointer;min-height:44px;font:inherit;font-size:.8rem}@keyframes venue-scroll{to{transform:translateX(-50%)}}@media(prefers-reduced-motion:reduce){.venue-track{animation:none;width:auto}.venue-group{flex-wrap:wrap;justify-content:center;padding:0;width:100%;gap:24px}.venue-group[aria-hidden=true],.venue-pause{display:none}.venue-window{mask-image:none}}
 </style>
