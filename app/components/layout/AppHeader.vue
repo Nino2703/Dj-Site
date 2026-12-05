@@ -307,4 +307,6 @@ const visibleLinks = computed(() => navLinks.filter(link => !studioVisibility.va
 .menu__cta:hover, .menu__cta:focus-visible, .menu__cta.is-active { background: #dbb87e; color: #111110; }
 .menu__link { padding-inline: 12px; transition: background-color .25s, color .25s; }
 .header__cta, .menu__cta { border-radius: 0; transition: background-color .25s, color .25s; }
+/* Navigation mobile compacte, zones de clic conservées. */
+@media(max-width:1080px){.menu{gap:16px;padding-top:18px;padding-bottom:max(20px,env(safe-area-inset-bottom))}.menu__link{font-size:clamp(1.05rem,3.7vw,1.35rem);line-height:1.25;min-height:44px;padding:10px 12px;display:flex;align-items:center;box-sizing:border-box}.menu__cta{min-height:44px;padding:9px 14px;font-size:.65rem;letter-spacing:.1em}.header__cta{min-height:44px;padding:8px 12px;font-size:.65rem;letter-spacing:.1em}.header.is-open .header__cta{display:none}}
 </style>
