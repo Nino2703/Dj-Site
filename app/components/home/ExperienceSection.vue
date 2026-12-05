@@ -4,16 +4,22 @@ import { events, photos, steps } from '~/data/site'
 
 withDefaults(defineProps<{ showProcess?: boolean }>(), { showProcess: true })
 const icons = { disc: Disc3, sun: Sun, wine: Wine } as const
-const expanded = ref<Record<string, boolean>>({})
+const isPreview = computed(() => useRoute().path === '/')
+const serviceCopy = {
+  etablissement: { types: 'Bars · Restaurants · Discothèques · Beach clubs', preview: 'Une programmation musicale adaptée à votre établissement, à votre clientèle et à chaque moment de la journée.', paragraphs: ['Nino accompagne les établissements dans leur programmation musicale, à l’occasion de rendez-vous réguliers, de soirées thématiques ou d’événements ponctuels.', 'Du set lounge en terrasse à une soirée clubbing, sa culture musicale lui permet de proposer une programmation en accord avec l’identité de l’établissement, sa clientèle et les différents temps forts de la journée ou de la soirée.'] },
+  professionnel: { types: 'Soirées d’entreprise · Inaugurations · Lancements de collection · Cocktails · Séminaires', preview: 'Une ambiance musicale en accord avec votre image et les temps forts de votre événement.', paragraphs: ['La musique contribue pleinement à l’ambiance et à l’identité d’un événement professionnel.', 'Nino adapte sa programmation au format de l’événement, à l’image de l’entreprise et aux attentes des organisateurs. D’une ambiance musicale discrète lors d’un cocktail à un DJ set plus festif, il accompagne les différents temps forts de l’événement.'] },
+  prive: { types: 'Mariages · Anniversaires · Réceptions privées', preview: 'Une sélection musicale pensée pour vos envies, vos invités et les moments qui comptent.', paragraphs: ['Chaque événement privé fait l’objet d’un échange préalable afin de définir les attentes, les préférences musicales et le déroulement de la prestation.', 'Attentif à la diversité des générations et des goûts musicaux, Nino construit sa programmation autour des envies de ses clients, tout en conservant la liberté d’adapter ses sets à l’ambiance et aux réactions des invités.'] }
+} as const
+const copyFor = (category: string) => serviceCopy[category as keyof typeof serviceCopy]
 </script>
 
 <template>
-  <section id="experience" class="experience section theme-brown" aria-labelledby="experience-title">
+  <section id="experience" class="experience section theme-brown" :class="{ 'experience--preview': isPreview }" aria-labelledby="experience-title">
     <div class="container">
       <header class="experience__head">
         <span v-reveal class="eyebrow">Prestations</span>
         <h2 id="experience-title" v-reveal="100" class="display title-lg">
-          Chaque soirée<br>mérite sa propre bande-son
+          {{ isPreview ? 'Des DJ sets à votre image' : 'Les prestations' }}
         </h2>
       </header>
 
@@ -36,20 +42,12 @@ const expanded = ref<Record<string, boolean>>({})
           <component :is="icons[event.icon as keyof typeof icons]" class="card__icon" :size="26" :stroke-width="1" aria-hidden="true" />
           <span class="card__num">0{{ i + 1 }}</span>
           <h3 class="display card__title">{{ event.title }}</h3>
-          <p class="card__heading">{{ event.heading }}</p>
-          <div class="card__description">
-            <p :id="'service-description-' + event.category" :class="{ 'card__excerpt': !expanded[event.category] }">{{ event.text }}</p>
-            <button type="button" class="card__expand" :aria-expanded="!!expanded[event.category]" :aria-controls="'service-description-' + event.category" @click="expanded[event.category] = !expanded[event.category]">
-              {{ expanded[event.category] ? 'Lire moins' : 'Lire la suite' }}
-              <ChevronDown :size="16" :class="{ 'is-expanded': expanded[event.category] }" aria-hidden="true" />
-            </button>
-          </div>
-          <NuxtLink :to="{ path: '/reserver', query: { prestation: event.category }, hash: '#reservation' }" class="btn card__cta">{{ event.cta }}<UiArrowIcon /></NuxtLink>
+          <p v-if="isPreview" class="card__teaser">{{ copyFor(event.category).preview }}</p><template v-else><p class="card__types">{{ copyFor(event.category).types }}</p><div class="card__description"><p v-for="paragraph in copyFor(event.category).paragraphs" :key="paragraph">{{ paragraph }}</p></div></template>
           </div>
         </article>
       </div>
 
-      <div v-if="showProcess" class="process">
+      <div v-if="isPreview" class="experience__more"><NuxtLink to="/prestations" class="btn">Découvrir les prestations <UiArrowIcon/></NuxtLink></div><div v-if="showProcess && !isPreview" class="process">
         <div class="process__intro">
           <span v-reveal class="eyebrow">Votre expérience</span>
           <h3 v-reveal="100" class="display title-md">De notre premier échange<br>au dernier morceau</h3>
@@ -277,4 +275,5 @@ const expanded = ref<Record<string, boolean>>({})
 .card__expand svg { transition:transform .2s ease; }
 .card__expand svg.is-expanded { transform:rotate(180deg); }
 @media(prefers-reduced-motion:reduce){.card__expand svg{transition:none}}
+.experience{position:relative;isolation:isolate;overflow:hidden}.experience::after{content:'';position:absolute;z-index:-1;right:-175px;top:-190px;width:min(650px,85vw);aspect-ratio:1;border:1px solid #dbb87e45;border-radius:50%;pointer-events:none}.card{border-color:#dbb87e30}.card__body{display:flex;gap:12px}.card__body .card__title{font-size:clamp(1.25rem,1.8vw,1.65rem);margin:0}.card__body .card__types{color:var(--gold);font-size:.86rem;line-height:1.5}.card__description{display:grid;gap:12px}.card__description p,.card__teaser{font-size:.95rem;line-height:1.65}.experience__more{display:flex;justify-content:center;margin-top:28px}.experience__more .btn{white-space:normal;text-align:center}.card__icon{display:none}@media(min-width:761px){.cards{grid-auto-rows:auto}.card{grid-row:auto;grid-template-rows:auto 1fr}.card__body{grid-row:auto;display:flex}.card__media{aspect-ratio:16/10}}@media(max-width:760px){.experience::after{right:-180px;top:-90px}.card__body{padding:20px}.card__media{aspect-ratio:16/9}}
 </style>
