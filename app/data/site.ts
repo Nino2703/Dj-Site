@@ -8,7 +8,7 @@ export const site = {
   // À COMPLÉTER : nom de domaine définitif
   url: 'https://dj-site-rho.vercel.app',
   description:
-    'NINO ARANGIO, DJ et producteur à Nantes et sur la côte Atlantique. DJ sets sur mesure pour établissements, mariages et événements professionnels, en France et en Italie.',
+    'NINO ARANGIO, DJ et producteur à Nantes et sur la côte Atlantique. DJ sets sur mesure pour établissements, mariages et événements professionnels, en France et en Europe.',
   tagline: 'DJ & producteur · Une culture musicale sans frontières',
   signature: 'NINO ARANGIO',
   legal: { name: 'Antonino Arangio', status: 'Entrepreneur individuel (EI)', siren: '984 850 610', siret: '984 850 610 00010', ape: '9329Z — Autres activités récréatives et de loisirs', address: '5 impasse Sainte-Marguerite, 44800 Saint-Herblain', startDate: '21 février 2024' },
@@ -16,7 +16,7 @@ export const site = {
     email: 'contact@ninoarangio.com',
   phone: '06 00 00 00 00',
   phoneHref: '+33600000000',
-  zone: 'France & Sicile',
+  zone: 'France & Europe',
   instagram: 'https://www.instagram.com/ninoarangiodj/',
   soundcloud: 'https://soundcloud.com/nino-arangio',
   spotify: 'https://open.spotify.com/search/nino%20arangio',
@@ -119,7 +119,7 @@ export const faq = [
   },
   {
     q: 'Dans quelles régions Nino se déplace-t-il ?',
-    a: 'Principalement à Nantes, en Loire-Atlantique et sur le littoral atlantique. D’autres déplacements en France et en Italie sont possibles selon le projet.'
+    a: 'Basé près de Nantes, Nino intervient en Loire-Atlantique et sur le littoral atlantique, et se déplace partout en France et en Europe selon le projet.'
   },
   {
     q: 'Combien de temps à l’avance faut-il réserver ?',
