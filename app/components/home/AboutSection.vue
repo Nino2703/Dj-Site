@@ -20,9 +20,9 @@ import { photos, promises, site } from '~/data/site'
         <h2 id="about-title" v-reveal="100" class="display title-lg">
           Des racines italiennes,<br>une passion pour la musique
         </h2>
-        <p v-reveal="200" class="lead">Né en Italie, NINO ARANGIO débute ses premiers mix dans les années 90 à travers des soirées privées avant de se faire rapidement remarquer pour son énergie et sa capacité à créer des moments uniques.</p>
-        <p v-reveal="250" class="lead">Entre house, afro et techno, son univers musical mélange rythmes chaleureux, émotion et ambiance festive, avec une seule mission : réunir les gens autour d’une vibe positive et inoubliable. Inspiré par la culture club européenne et les sonorités internationales, il se produit au fil des années dans des discothèques, bars d’ambiance, festivals, beach bars et événements privés à travers l’Europe.</p>
-        <p v-reveal="280" class="lead">Reconnu aujourd’hui pour son style authentique, sa proximité avec le public et ses propres productions, NINO ARANGIO transforme chaque set en un véritable moment de partage, de retrouvailles et de célébration.</p>
+        <p v-reveal="200" class="lead">Né en Italie, Nino Arangio débute ses premiers mix dans les années 90. Des soirées privées aux clubs, sa passion pour la musique et sa curiosité l’amènent à explorer des univers très différents.</p>
+        <p v-reveal="250" class="lead">Sa grande culture musicale lui permet de naviguer entre lounge, généraliste, latino, afro, house et électro. Très attentif aux réactions du public, il observe, écoute et ajuste ses sélections en direct. Un set peut mêler plusieurs styles ou s’inscrire dans un univers précis, selon le lieu, le moment et les envies de ses clients.</p>
+        <p v-reveal="280" class="lead">En parallèle de ses prestations, Nino développe sa propre identité artistique. Ses influences house, afro et électro nourrissent ses productions et ses projets musicaux. Deux facettes complémentaires, réunies par une même passion : partager la musique.</p>
         <div v-reveal="300" class="about__sign">
           <hr class="rule">
           <span class="signature">{{ site.signature }}</span>
