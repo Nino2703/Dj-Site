@@ -42,5 +42,5 @@ export async function saveStudio(data: StudioData, revision: unknown) {
   return await writeVersionedRepoFile(FILE,Buffer.from(JSON.stringify(data,null,2)+'\n'),'studio : publication du contenu et de la visibilité',revision,true)
 }
 export function publicStudio(data: StudioData): StudioData {
-  return {events:data.events.map(e=>e.visibility==='private'?{id:e.id,title:'Événement privé',start:e.start,end:e.end,visibility:e.visibility,city:''}:e),stories:data.stories.filter(s=>s.status!=='draft'),dates:data.dates,hiddenPages:data.hiddenPages}
+  return {events:data.events.map(e=>e.visibility==='private'?{id:e.id,title:/mariage/i.test(e.title)?'Mariage':/anniversaire/i.test(e.title)?'Anniversaire':/entreprise|professionnel/i.test(e.title)?'Événement d’entreprise':'Événement privé',start:e.start,end:e.end,visibility:e.visibility,city:''}:e),stories:data.stories.filter(s=>s.status!=='draft'),dates:data.dates,hiddenPages:data.hiddenPages}
 }
