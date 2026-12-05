@@ -177,12 +177,6 @@ onBeforeUnmount(() => {
           Réserver votre date
           <UiArrowIcon />
         </NuxtLink>
-        <button type="button" class="hero__listen" @click="goToMixes">
-          <span class="hero__play" aria-hidden="true">
-            <svg width="8" height="10" viewBox="0 0 8 10"><path d="M0 0l8 5-8 5z" fill="currentColor" /></svg>
-          </span>
-          Écouter un mix
-        </button>
       </div>
     </div>
 
