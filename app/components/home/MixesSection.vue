@@ -115,8 +115,8 @@ onBeforeUnmount(() => { ++requestId; audio.value?.pause(); stopSpectrum(); void 
   <section id="mixes" class="mixes section" aria-labelledby="mixes-title">
     <div class="mixes__inner container">
       <header class="mixes__head">
-        <span class="eyebrow">Discographie</span>
-        <h2 id="mixes-title" class="display title-lg">{{ isPreview ? 'À écouter' : 'Discographie' }}</h2>
+        <span class="eyebrow">Productions musicales</span>
+        <h2 id="mixes-title" class="display title-lg">{{ isPreview ? 'À écouter' : 'Productions musicales' }}</h2>
         <p class="lead desktop-intro">{{ isPreview ? 'Deux titres à découvrir avant de retrouver toutes ses productions.' : 'Retrouvez les productions originales de Nino Arangio et écoutez les titres de son catalogue.' }}</p>
         <p class="mobile-intro">{{ isPreview ? 'Deux titres à découvrir.' : 'Retrouvez toutes ses productions.' }}</p>
         <div class="platforms">
@@ -152,7 +152,7 @@ onBeforeUnmount(() => { ++requestId; audio.value?.pause(); stopSpectrum(); void 
             </div>
           </div>
         </article>
-        <NuxtLink v-if="isPreview" to="/mixes" class="btn mixes__more">Découvrir la discographie <UiArrowIcon/></NuxtLink><p v-if="error" role="alert" class="track__error">{{ error }}</p>
+        <NuxtLink v-if="isPreview" to="/mixes" class="btn mixes__more">Découvrir la musique <UiArrowIcon/></NuxtLink><p v-if="error" role="alert" class="track__error">{{ error }}</p>
       </div>
     </div>
   </section>
