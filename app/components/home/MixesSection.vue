@@ -114,7 +114,7 @@ onBeforeUnmount(() => { ++requestId; audio.value?.pause(); stopSpectrum(); void 
       <header class="mixes__head">
         <span class="eyebrow">Discographie</span>
         <h2 id="mixes-title" class="display title-lg">Productions &amp; DJ sets</h2>
-        <p class="lead desktop-intro">Découvrez les productions de NINO ARANGIO et plongez dans son univers house, afro et techno. Écoutez ses morceaux directement ici.</p>
+        <p class="lead desktop-intro">Découvrez les productions de Nino Arangio : des créations nourries par ses influences house, afro et électro. Écoutez ses morceaux et explorez son univers artistique.</p>
         <p class="mobile-intro">Explorez mon univers musical.</p>
         <div class="platforms">
           <span class="eyebrow platforms__label">Écouter sur</span>
