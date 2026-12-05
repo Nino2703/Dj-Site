@@ -48,4 +48,5 @@ const photo = computed(() => photos[imageKey.value])
 
 .hero-credit{font-size:.58rem}
 }
+.journal-hero::before{content:'';position:absolute;z-index:0;right:clamp(-270px,-12vw,-80px);bottom:clamp(-310px,-15vw,-120px);width:clamp(300px,46vw,720px);aspect-ratio:1;border:1px solid rgba(219,184,126,.42);border-radius:50%;pointer-events:none}.journal-intro{position:relative;z-index:1}@media(max-width:760px){.journal-hero::before{right:-160px;bottom:-155px;opacity:.65}}
 </style>
