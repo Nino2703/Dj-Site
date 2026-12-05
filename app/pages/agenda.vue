@@ -130,7 +130,7 @@ const references: {name:string;logo?:string;dark?:boolean;keyWhite?:boolean;whit
   {
     "name": "La Ribouldingue", "logo": "/images/ribouldingue.svg"
   },
-  {"name":"Restaurant Lucciola · Nantes"},
+  {"name":"Restaurant Lucciola · Nantes","logo":"https://lucciola-trattoria.com/wp-content/uploads/2023/09/LUCCIOLA_LUCIOLE_BLANC_PNG.png"},
   {"name":"Giorgio · Sainte-Luce-sur-Loire"},
   {"name":"O’Bock · Sainte-Luce-sur-Loire"},
   {"name":"Bateaux Nantais · Nantes","logo":"https://bateaux-nantais.fr/assets/front/images/logo-bateaux-nantais-carre.png"},
