@@ -13,7 +13,7 @@ import { photos } from '~/data/site'
     <div class="cta__content container">
       <span v-reveal class="eyebrow">Disponibilités &amp; réservations</span>
       <h2 id="cta-title" v-reveal="100" class="display title-lg">
-        Créons ensemble une soirée<br>à votre image
+        Créons ensemble un événement<br>à votre image
       </h2>
       <NuxtLink v-reveal="200" to="/reserver" class="btn btn--solid">
         Me contacter / Réserver
