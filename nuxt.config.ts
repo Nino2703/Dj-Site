@@ -38,7 +38,7 @@ export default defineNuxtConfig({
     cacheMaxAgeSeconds: 0
   },
 
-  // On utilise notre propre image OG statique (public/og-image.jpg).
+  // On utilise notre propre image OG statique (public/og-image-v2.jpg).
   ogImage: {
     enabled: false
   },
@@ -77,9 +77,12 @@ export default defineNuxtConfig({
       titleTemplate: `%s | ${site.name}`,
       meta: [
         { name: 'theme-color', content: '#0d0b09' },
-        { property: 'og:image', content: `${site.url}/og-image.jpg` },
+        { property: 'og:image', content: `${site.url}/og-image-v2.jpg` },
         { property: 'og:image:width', content: '1200' },
-        { property: 'og:image:height', content: '630' }
+        { property: 'og:image:height', content: '630' },
+        { property: 'og:image:alt', content: 'Nino Arangio — DJ et producteur' },
+        { name: 'twitter:image', content: `${site.url}/og-image-v2.jpg` },
+        { name: 'twitter:card', content: 'summary_large_image' }
       ],
       link: [
         { rel: 'preconnect', href: 'https://fonts.googleapis.com' },
