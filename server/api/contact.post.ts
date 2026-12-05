@@ -10,7 +10,9 @@ interface ContactBody {
   eventType?: string
   date?: string
   place?: string
-  guests?: string | number
+  soundLighting?: boolean
+  findVenue?: boolean
+  findVendors?: boolean
   message?: string
   consent?: boolean
   website?: string
@@ -39,11 +41,11 @@ export default defineEventHandler(async (event) => {
     eventType: clean(body?.eventType, 80),
     date: clean(body?.date, 20),
     place: clean(body?.place, 200),
-    guests: clean(body?.guests, 10),
+    needs: [body?.soundLighting === true && "Sonorisation & éclairage", body?.findVenue === true && "Recherche d’un lieu", body?.findVendors === true && "Recherche de prestataires"].filter(Boolean).join(", "),
     message: clean(body?.message, 5000)
   }
 
-  if (!data.name || !data.email || !data.date || !data.message) {
+  if (!data.name || !data.email || !data.date || !data.eventType) {
     throw createError({ statusCode: 400, message: 'Merci de remplir les champs obligatoires (*).' })
   }
 
@@ -85,7 +87,7 @@ export default defineEventHandler(async (event) => {
     ['Événement', data.eventType],
     ['Date', dateFr],
     ['Lieu', data.place || '—'],
-    ['Invités', data.guests || '—']
+    ['Besoins complémentaires', data.needs || '—']
   ]
 
   const html = `
