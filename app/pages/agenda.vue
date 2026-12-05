@@ -66,7 +66,71 @@ async function nativeShare(e:AgendaEvent) {
   try { if(navigator.share) await navigator.share(data); else await copyShare(e) } catch(err) { if((err as Error).name!=='AbortError') shareFeedback.value='Partage indisponible. Utilisez les autres options.' }
 }
 onMounted(()=>{const e=upcoming.value.find(e=>e.id===route.query.event && e.visibility==='public'); if(e) void openEvent(e)})
-const references = ['Le Récif', 'Les Nantais', 'Praja', 'Les Krapados']
+const references: {name:string;logo?:string;dark?:boolean}[] = [
+  {
+    "name": "B4 Sauna Club"
+  },
+  {
+    "name": "Dockside"
+  },
+  {
+    "name": "Les Nantais",
+    "logo": "https://static.wixstatic.com/media/e525e8_b1792cbcc6e145a3897074c23d34d076~mv2.png"
+  },
+  {
+    "name": "Le Récif · Pornichet"
+  },
+  {
+    "name": "Praja · Gallipoli",
+    "logo": "https://images.xceed.me/clubs/logos/praja-gallipoli-club-gallipoli-xceed-logo-a4e9.jpg?ar=1%3A1&fm=auto&h=1920&q=90&w=1920"
+  },
+  {
+    "name": "Puravita · Sicile",
+    "logo": "https://puravitabeachresort.com/media/2023/03/04-Symbol.png"
+  },
+  {
+    "name": "L’Éros · Cap d’Agde"
+  },
+  {
+    "name": "La Fraterne"
+  },
+  {
+    "name": "Le Graslin de Folie",
+    "logo": "https://graslindefolie.fr/wp-content/uploads/2023/03/le-graslin-de-folie-bar-pub-nantes-logo-blanc.png",
+    "dark": true
+  },
+  {
+    "name": "Atlantic Beach · Pornichet"
+  },
+  {
+    "name": "Le Corneille"
+  },
+  {
+    "name": "Le Bagadou"
+  },
+  {
+    "name": "Le Maximo"
+  },
+  {
+    "name": "Ruin Bar",
+    "logo": "https://ruinbarbouffay.fr/wp-content/uploads/2022/03/cropped-logo-R-04-1024x504.png"
+  },
+  {
+    "name": "Ribouldingue",
+    "logo": "https://res.cloudinary.com/shotgun/image/upload/c_limit%2Cw_384/fl_lossy/f_auto/q_auto/production/artworks/23-08-RIBOUL-Logo_graine%CC%81_Ribouldingue-HD-01-grain_ogiftv.png"
+  },
+  {
+    "name": "Amaya"
+  },
+  {
+    "name": "Hyundai Saint-Nazaire",
+    "logo": "https://www.citypng.com/public/uploads/preview/hyundai-black-logo-icon-sign-png-701751694968760rq3ffabuwp.png"
+  },
+  {
+    "name": "Les Krapados"
+  }
+]
+const failedLogos = ref<Record<string, boolean>>({})
 const referencesPaused = ref(false)
 </script>
 <template>
@@ -125,11 +189,12 @@ const referencesPaused = ref(false)
         <div class="venue-window" :class="{ 'is-paused': referencesPaused }">
           <div class="venue-track">
             <ul v-for="group in 2" :key="group" class="venue-group" :aria-hidden="group === 2 ? 'true' : undefined">
-              <li v-for="venue in references" :key="venue">{{ venue }}</li>
+              <li v-for="venue in references" :key="venue.name"><img v-if="venue.logo && !failedLogos[venue.name]" :class="{ 'logo-dark': venue.dark }" :src="venue.logo" :alt="venue.name" decoding="async" referrerpolicy="no-referrer" @error="failedLogos[venue.name] = true"/><span>{{ venue.name }}</span></li>
             </ul>
           </div>
         </div>
         <button type="button" class="venue-pause" :aria-pressed="referencesPaused" @click="referencesPaused = !referencesPaused">{{ referencesPaused ? 'Reprendre le défilement' : 'Mettre en pause' }}</button>
+        <div class="pride-reference"><img v-if="!failedLogos.nosig" src="https://media-infonantes.nantesmetropole.fr/banque/public/images/asso/4443.png" alt="NOSIG" loading="lazy" referrerpolicy="no-referrer" @error="failedLogos.nosig = true"/><div><span class="eyebrow">Événement marquant</span><h3>Pride de Nantes</h3><p>DJ set sur le char du B4 Sauna Club.</p></div></div>
       </div>
     </section>
     <dialog ref="shareDialog" class="share-dialog" aria-labelledby="share-heading" @close="shareTrigger?.focus()" @click.self="closeShare">
@@ -163,4 +228,5 @@ const referencesPaused = ref(false)
 
 .venue-references{border-top:1px solid var(--line);padding-block:clamp(36px,6vw,80px);overflow:hidden;text-align:center}.venue-references h2{margin:12px 0;color:var(--gold)}.venue-references p{color:var(--muted);margin:0 0 28px}.venue-window{overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);border-block:1px solid var(--line);padding-block:28px}.venue-track{display:flex;width:max-content;animation:venue-scroll 24s linear infinite}.venue-group{display:flex;align-items:center;gap:clamp(40px,7vw,110px);margin:0;padding:0 clamp(40px,7vw,110px) 0 0;list-style:none;flex:none}.venue-group li{font-family:var(--font-display);font-size:clamp(1.1rem,2.5vw,2rem);white-space:nowrap;color:var(--cream);letter-spacing:.05em}.venue-window:hover .venue-track,.venue-window.is-paused .venue-track{animation-play-state:paused}.venue-pause{margin-top:16px;background:none;border:0;color:var(--muted);text-decoration:underline;cursor:pointer;min-height:44px;font:inherit;font-size:.8rem}@keyframes venue-scroll{to{transform:translateX(-50%)}}@media(prefers-reduced-motion:reduce){.venue-track{animation:none;width:auto}.venue-group{flex-wrap:wrap;justify-content:center;padding:0;width:100%;gap:24px}.venue-group[aria-hidden=true],.venue-pause{display:none}.venue-window{mask-image:none}}
 .agenda-invitation{min-width:0;display:grid;gap:16px;align-content:start;padding:clamp(22px,3vw,42px);border:1px solid var(--line);background:linear-gradient(135deg,#14110d,#090909)}.agenda .agenda-invitation h2{font-size:clamp(1.65rem,2.8vw,2.7rem);line-height:1.15;letter-spacing:-.025em;font-weight:400;margin:0;max-width:20ch}.agenda-invitation p{color:var(--muted);line-height:1.7;margin:0;max-width:48ch}.invitation-link{justify-self:start;max-width:100%;white-space:normal;background:#dbb87e;color:#0b0b0b;border:1px solid #dbb87e;min-height:48px;padding:12px 18px;font-size:.75rem;gap:14px;text-align:left}.invitation-link:hover{background:transparent;color:#dbb87e}.agenda__grid{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr)}@media(max-width:900px){.agenda__grid{grid-template-columns:minmax(0,1fr)}.agenda-invitation{padding:24px}}@media(max-width:420px){.invitation-link{justify-self:stretch;font-size:.7rem}}
+.venue-track{animation-duration:90s}.venue-group li{display:grid;justify-items:center;align-content:center;gap:10px;min-width:130px;min-height:105px;font-size:clamp(.85rem,1.4vw,1.1rem);letter-spacing:.02em}.venue-group li img,.pride-reference img{width:136px;height:70px;object-fit:contain;background:#eee;padding:8px;filter:grayscale(1);border-radius:3px}.venue-group li img.logo-dark{background:#151515}.pride-reference{display:flex;align-items:center;justify-content:center;gap:20px;margin:30px auto 0;text-align:left}.pride-reference h3{font-size:1.1rem;margin:5px 0}.pride-reference p{margin:0;color:var(--muted)}@media(max-width:480px){.pride-reference img{width:90px;height:62px}.pride-reference{gap:12px}.venue-group li{min-width:110px}}
 </style>
