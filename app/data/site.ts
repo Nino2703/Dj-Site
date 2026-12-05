@@ -8,8 +8,8 @@ export const site = {
   // À COMPLÉTER : nom de domaine définitif
   url: 'https://www.djnino.fr',
   description:
-    'NINO ARANGIO, DJ et producteur de musique house, afro et techno. Mariages, événements professionnels, clubs et soirées en France et en Sicile.',
-  tagline: 'DJ & producteur · House, afro & techno',
+    'NINO ARANGIO, DJ et producteur à Nantes et sur la côte Atlantique. DJ sets sur mesure pour établissements, mariages et événements professionnels, en France et en Italie.',
+  tagline: 'DJ & producteur · Une culture musicale sans frontières',
   signature: 'NINO ARANGIO',
   legal: { name: 'Antonino Arangio', status: 'Entrepreneur individuel (EI)', siren: '984 850 610', siret: '984 850 610 00010', ape: '9329Z — Autres activités récréatives et de loisirs', address: '5 impasse Sainte-Marguerite, 44800 Saint-Herblain', startDate: '21 février 2024' },
   // À COMPLÉTER
@@ -40,7 +40,7 @@ export const photos = {
 
 export const navLinks = [
   { label: 'Accueil', to: '/' },
-  { label: 'Présentation', to: '/presentation' },
+  { label: 'À propos', to: '/presentation' },
   { label: 'Prestations', to: '/prestations' },
   { label: 'Suivre', to: '/experience' },
   { label: 'Écouter', to: '/mixes' },
@@ -48,7 +48,7 @@ export const navLinks = [
 ]
 
 export const promises = [
-  'Sets sur-mesure, lus en direct',
+  'Sets sur mesure, adaptés en direct au public',
   'Mariages, événements professionnels & clubs',
   'France & Sicile'
 ]
