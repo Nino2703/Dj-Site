@@ -81,9 +81,9 @@ const submit = async () => {
 <template>
   <div>
     <UiPageHero
-      eyebrow=""
+      eyebrow="Booking & collaborations"
       title="Contacter"
-      intro="Choisissez une date et présentez votre événement."
+      intro="Un projet, une soirée, une envie musicale ? Parlons ensemble de votre événement."
     />
 
     <section class="section contact">
@@ -122,7 +122,7 @@ const submit = async () => {
           </div>
 
           <form v-else class="form" @submit.prevent="submit">
-            <div class="form__intro"><span class="eyebrow">Votre événement</span><h2 class="display title-md">Imaginons votre soirée.</h2><p>Les champs marqués d’un astérisque sont obligatoires.</p></div>
+            <div class="form__intro"><span class="eyebrow">Votre événement</span><h2 class="display title-md">Imaginons ensemble votre événement.</h2><p>Les champs marqués d’un astérisque sont obligatoires.</p></div>
             <div class="form__grid">
               <div class="field">
                 <label for="name">Nom & prénom *</label>
@@ -368,12 +368,6 @@ a.contact__line:hover {
 .form__error{color:#f0b5a5}
 @media(max-width:420px){.calendar{padding:12px}.calendar__grid button{min-height:36px}.calendar__grid{gap:3px}}
 
-:deep(.page-hero){padding:clamp(104px,10vw,132px) 0 28px;}
-:deep(.page-hero .container){gap:9px;}
-:deep(.page-hero .eyebrow:empty){display:none;}
-:deep(.page-hero h1){font-size:clamp(1.65rem,3vw,2.25rem);font-weight:400;letter-spacing:-.025em;}
-:deep(.page-hero .lead){font-size:.95rem;line-height:1.5;}
-:deep(.page-hero__glow){opacity:.35;}
 .contact{padding-block:clamp(24px,4vw,48px)}.contact__inner{gap:clamp(20px,3vw,40px)}.calendar,.contact__form-wrap{background:#0b0b0b;padding:clamp(16px,2.5vw,28px)}.calendar{gap:12px}.calendar h2,.form__intro h2{font-size:1.35rem;font-weight:500}.calendar__grid button{aspect-ratio:auto;min-height:40px}.form{gap:22px}.form__grid{gap:20px 24px}.field label{letter-spacing:.08em}.form__submit{min-height:44px;padding:10px 16px}.calendar__note{font-size:.75rem}@media(max-width:420px){.calendar{padding:12px}.calendar__grid button{min-height:36px}}
 
 .calendar__grid button.booked,.calendar__legend i.booked{background:#dbb87e;color:#000;border:1px solid #dbb87e}
@@ -391,4 +385,6 @@ a.contact__line:hover {
 .calendar-event>div{display:grid;gap:3px;min-width:0;font-size:.85rem}
 .calendar-event small{color:var(--muted)}
 .calendar-event a{display:inline-flex;align-items:center;gap:4px;color:var(--gold);min-height:32px}
+/* Contact : hiérarchie, respiration et adaptation aux écrans */
+.contact{padding-block:clamp(32px,5vw,76px)}.contact__inner{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(24px,4vw,64px)}.calendar,.contact__form-wrap{background:#0c0c0c;border:1px solid var(--line);padding:clamp(20px,3vw,40px)}.calendar{gap:18px}.calendar h2,.form__intro h2{font-size:clamp(1.45rem,2.4vw,2rem);line-height:1.2;font-weight:400;color:var(--gold);margin:0}.form__intro{padding-bottom:20px;border-bottom:1px solid var(--line)}.form{gap:28px}.form__grid{gap:22px 24px}.field input,.field select,.field textarea{min-height:48px;max-width:100%}.field textarea{min-height:120px}.form__submit{background:var(--gold);color:#000;min-height:50px;padding-inline:24px}.calendar__grid button{border-radius:3px}.calendar__back{display:inline-flex;min-height:44px;align-items:center}.calendar__note{line-height:1.55}@media(max-width:900px){.contact__inner{grid-template-columns:minmax(0,1fr)}}@media(max-width:560px){.calendar,.contact__form-wrap{padding:16px}.form__grid{gap:18px}.form__submit{width:100%}.calendar__grid button{min-height:36px}}
 </style>
