@@ -174,7 +174,7 @@ onBeforeUnmount(() => {
 
       <div class="hero__ctas">
         <NuxtLink to="/reserver" class="btn">
-          Réserver votre date
+          Booker une date
           <UiArrowIcon />
         </NuxtLink>
       </div>
@@ -491,3 +491,4 @@ onBeforeUnmount(() => {
 
 .hero__services .hero__signature { color: #dbb87e; font-size: clamp(1.05rem, 1.55vw, 1.5rem); line-height: 1.45; margin-bottom: 12px; }
 </style>
+
