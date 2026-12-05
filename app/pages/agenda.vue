@@ -8,7 +8,17 @@ const route = useRoute()
 const requestUrl = useRequestURL()
 const sharedEvent = computed(() => agendaEvents.value.find(e => e.id === route.query.event && e.visibility === 'public'))
 const eventUrl = (e: AgendaEvent) => new URL('/agenda?event='+encodeURIComponent(e.id), requestUrl.origin).href
-const eventImage = (e: AgendaEvent) => e.image ? new URL(e.image, requestUrl.origin).href + (e.image.includes('?')?'&':'?') + 'w=1200&h=630&fit=crop&auto=format&q=85' : new URL('/og-image.jpg',requestUrl.origin).href
+const photoIds: Record<string,string> = {
+ 'sainte-barbe-les-touches-2026':'photo-1470225620780-dba8ba36b745', 'event-2026-12-12':'photo-1581417478175-a9ef18f210c2',
+ 'event-2026-12-17':'photo-1774543369214-adfd6e176641', 'event-2027-01-15':'photo-1768508947879-848db5ef3df9', 'event-2027-01-23':'photo-1768508949454-cafdd83620fb', 'event-2027-01-29':'photo-1768508665663-fa483a0cb208',
+ 'event-2027-01-30':'photo-1768508949307-044ec3c1836a', 'event-2027-02-06':'photo-1571266028243-d220c6a7edbf',
+ 'event-2027-05-08':'photo-1788156417100-7b82cc248d3c', 'event-2027-05-22':'photo-1648154164366-d067faecdc51', 'event-2027-07-17':'photo-1706742896803-4f6ffb07db1c', 'event-2027-09-25':'photo-1704455308461-1e18a7e11d28'
+}
+const stock = (id:string) => 'https://images.unsplash.com/'+id
+const photoSource = (e:AgendaEvent) => photoIds[e.id] ? stock(photoIds[e.id]!) : e.image || stock(e.visibility==='private' && /mariage/i.test(e.title) ? 'photo-1648154164366-d067faecdc51' : 'photo-1470225620780-dba8ba36b745')
+const resizePhoto = (src:string,w:number,h:number) => src.startsWith('https://images.unsplash.com/') ? src.split('?')[0]+'?w='+w+'&h='+h+'&fit=crop&auto=format&q=85' : src
+const thumb = (e:AgendaEvent) => resizePhoto(photoSource(e),320,240)
+const eventImage = (e:AgendaEvent) => resizePhoto(photoSource(e),1200,630)
 const shareDialog = ref<HTMLDialogElement|null>(null)
 const shareTrigger = ref<HTMLButtonElement|null>(null)
 const shareItem = ref<AgendaEvent|null>(null)
@@ -71,25 +81,23 @@ const references: {name:string;logo?:string;dark?:boolean;keyWhite?:boolean}[] =
     "name": "B4 Sauna Club", "logo": "https://static.wixstatic.com/media/12abf6_4d0eeb652e654eeb8cc80356e87b9a9d~mv2.png"
   },
   {
-    "name": "Dockside"
+    "name": "Dockside", "logo": "/images/dockside.svg"
   },
   {
-    "name": "Les Nantais",
-    "logo": "https://static.wixstatic.com/media/e525e8_b1792cbcc6e145a3897074c23d34d076~mv2.png"
+    "name": "Les Nantais", "logo": "/images/nantais.svg"
   },
   {
-    "name": "Le Récif · Pornichet"
+    "name": "Le Récif · Pornichet", "logo": "/images/recif.svg"
   },
   {
     "name": "Praja · Gallipoli", "keyWhite": true,
     "logo": "https://images.xceed.me/clubs/logos/praja-gallipoli-club-gallipoli-xceed-logo-a4e9.jpg?ar=1%3A1&fm=auto&h=1920&q=90&w=1920"
   },
   {
-    "name": "Puravita · Sicile",
-    "logo": "https://puravitabeachresort.com/media/2023/03/04-Symbol.png"
+    "name": "Pura Vita Beach Resort · Pachino", "logo": "/images/puravita.svg"
   },
   {
-    "name": "L’Éros · Cap d’Agde"
+    "name": "L’Éros · Cap d’Agde", "logo": "/images/eros.svg"
   },
   {
     "name": "La Fraterne", "logo": "https://www.lafraterne.fr/wp-content/uploads/Fraterne-neg1-300x110.png"
@@ -100,10 +108,10 @@ const references: {name:string;logo?:string;dark?:boolean;keyWhite?:boolean}[] =
     "dark": true
   },
   {
-    "name": "Atlantic Beach · Pornichet"
+    "name": "Atlantic Beach · La Baule", "logo": "/images/atlantic.svg"
   },
   {
-    "name": "Le Corneille"
+    "name": "Le Corneille", "logo": "/images/corneille.svg"
   },
   {
     "name": "Le Bagadou"
@@ -130,23 +138,18 @@ const references: {name:string;logo?:string;dark?:boolean;keyWhite?:boolean}[] =
     "name": "Pride de Nantes · Char B4 Sauna Club", "logo": "https://media-infonantes.nantesmetropole.fr/banque/public/images/asso/4443.png", "keyWhite": true
   },
   {
+    "name": "Hotel Lido San Lorenzo · Noto"
+  },
+  {
     "name": "Les Krapados"
   }
 ]
 const failedLogos = ref<Record<string, boolean>>({})
 const referencesPaused = ref(false)
-const photoIds: Record<string,string> = {
- 'sainte-barbe-les-touches-2026':'photo-1470225620780-dba8ba36b745', 'event-2026-12-12':'photo-1581417478175-a9ef18f210c2',
- 'event-2026-12-17':'photo-1774543369214-adfd6e176641', 'event-2027-01-15':'photo-1768508947879-848db5ef3df9', 'event-2027-01-23':'photo-1768508949454-cafdd83620fb', 'event-2027-01-29':'photo-1768508665663-fa483a0cb208',
- 'event-2027-01-30':'photo-1768508949307-044ec3c1836a', 'event-2027-02-06':'photo-1571266028243-d220c6a7edbf',
- 'event-2027-05-08':'photo-1788156417100-7b82cc248d3c', 'event-2027-05-22':'photo-1648154164366-d067faecdc51', 'event-2027-07-17':'photo-1706742896803-4f6ffb07db1c', 'event-2027-09-25':'photo-1704455308461-1e18a7e11d28'
-}
-const stock = (id:string) => 'https://images.unsplash.com/'+id+'?w=320&h=240&fit=crop&auto=format&q=80'
-const thumb = (e:AgendaEvent) => photoIds[e.id] ? stock(photoIds[e.id]!) : e.image || stock(e.visibility==='private' && /mariage/i.test(e.title) ? 'photo-1648154164366-d067faecdc51' : 'photo-1470225620780-dba8ba36b745')
 const thumbErrors = ref<Record<string,boolean>>({})
-const venuePlaces: Record<string,string> = {'B4 Sauna Club':'Sainte-Luce-sur-Loire','Les Nantais':'Saint-Herblain','La Fraterne':'Couëron','Le Graslin de Folie':'Nantes','Le Corneille':'Nantes','Le Maximo':'Nantes','Ruin Bar':'Nantes','Amaya':'Nantes','Les Krapados':'Saint-Lyphard','Hyundai Saint-Nazaire':'Saint-Nazaire'}
+const venuePlaces: Record<string,string> = {'Dockside':'Saint-Herblain','B4 Sauna Club':'Sainte-Luce-sur-Loire','Les Nantais':'Saint-Herblain','La Fraterne':'Couëron','Le Graslin de Folie':'Nantes','Le Corneille':'Nantes','Le Maximo':'Nantes','Ruin Bar':'Nantes','Amaya':'Nantes','Les Krapados':'Saint-Lyphard','Hyundai Saint-Nazaire':'Saint-Nazaire'}
 const venueLabel = (name:string) => name.includes(' · ') ? name.replace(' · ',' - ') : name==='Hyundai Saint-Nazaire' ? 'Hyundai - Saint-Nazaire' : venuePlaces[name] ? name+' - '+venuePlaces[name] : name
-const venueCountry = (name:string) => /Praja|Puravita/i.test(name) ? 'Italie' : 'France'
+const venueCountry = (name:string) => /Praja/i.test(name) ? 'Les Pouilles - Italie' : /Pura Vita|San Lorenzo/i.test(name) ? 'Sicile - Italie' : 'France'
 const referenceRows = computed(()=>[references.filter((_,i)=>i%2===0),references.filter((_,i)=>i%2===1)])
 const privateType = (e:AgendaEvent) => /mariage/i.test(e.title) ? 'Mariage' : /anniversaire/i.test(e.title) ? 'Anniversaire' : /entreprise|professionnel/i.test(e.title) ? 'Événement d’entreprise' : 'Réception privée'
 </script>
@@ -176,7 +179,7 @@ const privateType = (e:AgendaEvent) => /mariage/i.test(e.title) ? 'Mariage' : /a
         <div v-else ref="panel" tabindex="-1" class="agenda__panel" @keydown.esc="closeEvent">
           <template v-if="selected">
             <button class="close" type="button" aria-label="Fermer les détails" @click="closeEvent"><X :size="20"/></button>
-            <figure v-if="selected.image && selected.visibility==='public'" class="event-cover"><UiPhoto :src="selected.image" alt="Ambiance musicale, photographie illustrative" :widths="[320,640,960]" sizes="(max-width: 900px) 90vw, 420px" /><figcaption>Photo illustrative · Unsplash</figcaption></figure>
+            <figure class="event-cover"><img :src="thumbErrors[selected.id] ? stock('photo-1470225620780-dba8ba36b745') : eventImage(selected)" alt="Photo illustrative de l’événement" @error="thumbErrors[selected.id]=true"/><figcaption>Photo illustrative · Unsplash</figcaption></figure>
             <span class="eyebrow">{{ selected.preview?'Accès à confirmer':selected.visibility==='public'?'Événement public':'Événement privé' }}</span>
             <h2 class="display title-md">{{ selected.visibility==='private'?'Événement privé':selected.title }}</h2>
             <p class="info"><CalendarDays :size="18"/> {{ safeDate(selected.start,{dateStyle:'full'}) }}</p>
