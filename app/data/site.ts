@@ -114,24 +114,24 @@ export const mixes = [
 
 export const faq = [
   {
-    q: 'Quels types de soirées faites-vous ?',
-    a: 'Établissements (bars, restaurants, discothèques et beach clubs), événements professionnels, mariages, anniversaires et fêtes privées. Chaque set est construit pour le lieu et le public.'
+    q: 'Nino peut-il fournir la sonorisation et les éclairages ?',
+    a: 'Oui, Nino dispose de son propre matériel. Précisez vos besoins dans le formulaire pour définir une installation adaptée.'
   },
   {
-    q: 'Vous déplacez-vous en dehors de la France ?',
-    a: 'Oui, je me produis en France et en Sicile, selon la date et le lieu de votre événement.'
+    q: 'Dans quelles régions Nino se déplace-t-il ?',
+    a: 'Principalement à Nantes, en Loire-Atlantique et sur le littoral atlantique. D’autres déplacements en France et en Italie sont possibles selon le projet.'
   },
   {
     q: 'Combien de temps à l’avance faut-il réserver ?',
-    a: 'Le plus tôt possible pour les week-ends et la saison d’été. Pour une date proche, écrivez-moi quand même : je vous réponds avec mes disponibilités.'
+    a: 'Le plus tôt possible pour les week-ends et la saison d’été. Pour une date proche, contactez Nino afin de vérifier ses disponibilités.'
   },
   {
     q: 'Peut-on choisir les musiques ?',
-    a: 'Bien sûr. Vous me donnez l’ambiance voulue, vos incontournables et ce que vous ne voulez pas entendre ; je construis le set autour.'
+    a: 'Oui. Indiquez vos morceaux incontournables, vos préférences et les titres à éviter lors du premier échange.'
   },
   {
-    q: 'Comment se passe la réservation ?',
-    a: 'Après un premier échange, je vous envoie un devis personnalisé. Votre date est bloquée à la signature du devis et au versement de l’acompte.'
+    q: 'Quand la date est-elle confirmée ?',
+    a: 'La date est bloquée à la signature du devis et au versement de l’acompte.'
   }
 ]
 
