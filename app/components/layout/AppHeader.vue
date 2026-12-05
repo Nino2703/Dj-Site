@@ -54,7 +54,7 @@ const visibleLinks = computed(() => navLinks.filter(link => !studioVisibility.va
         </NuxtLink>
       </nav>
 
-      <NuxtLink v-if="!studioVisibility?.hiddenPages?.includes('/reserver')" to="/reserver" class="btn header__cta" :class="{ 'is-active': isActive('/reserver') }" :aria-current="isActive('/reserver') ? 'page' : undefined"><span class="header__cta-label">Contacter</span></NuxtLink>
+      <NuxtLink v-if="!studioVisibility?.hiddenPages?.includes('/reserver')" to="/reserver" class="header-contact" :class="{ 'is-active': isActive('/reserver') }" :aria-current="isActive('/reserver') ? 'page' : undefined"><span class="header-contact-label">Contacter</span></NuxtLink>
 
       <button
         class="burger"
@@ -170,7 +170,7 @@ const visibleLinks = computed(() => navLinks.filter(link => !studioVisibility.va
   transform: scaleX(1);
 }
 
-.header__cta {
+.header-contact {
   min-height: 42px;
   padding: 10px 24px;
 }
@@ -280,7 +280,7 @@ const visibleLinks = computed(() => navLinks.filter(link => !studioVisibility.va
 @media (max-width: 1080px) {
   .logo__image { width: 125px; }
   .nav,
-  .header__cta {
+  .header-contact {
     display: none;
   }
 
@@ -303,13 +303,15 @@ const visibleLinks = computed(() => navLinks.filter(link => !studioVisibility.va
 .nav__link::after { display: none; }
 .nav__link:hover, .nav__link:focus-visible, .nav__link.is-active,
 .menu__link:hover, .menu__link:focus-visible, .menu__link[aria-current='page'],
-.header__cta:hover, .header__cta:focus-visible, .header__cta.is-active,
+.header-contact:hover, .header-contact:focus-visible, .header-contact.is-active,
 .menu__cta:hover, .menu__cta:focus-visible, .menu__cta.is-active { background: #dbb87e; color: #111110; }
 .menu__link { padding-inline: 12px; transition: background-color .25s, color .25s; }
-.header__cta, .menu__cta { border-radius: 0; transition: background-color .25s, color .25s; }
+.header-contact, .menu__cta { border-radius: 0; transition: background-color .25s, color .25s; }
 /* Navigation mobile compacte, zones de clic conservées. */
-@media(max-width:1080px){.menu{gap:16px;padding-top:18px;padding-bottom:max(20px,env(safe-area-inset-bottom))}.menu__link{font-size:clamp(1.05rem,3.7vw,1.35rem);line-height:1.25;min-height:44px;padding:10px 12px;display:flex;align-items:center;box-sizing:border-box}.menu__cta{min-height:44px;padding:9px 14px;font-size:.65rem;letter-spacing:.1em}.header__cta{min-height:44px;padding:8px 12px;font-size:.65rem;letter-spacing:.1em}.header.is-open .header__cta{display:none}}
+@media(max-width:1080px){.menu{gap:16px;padding-top:18px;padding-bottom:max(20px,env(safe-area-inset-bottom))}.menu__link{font-size:clamp(1.05rem,3.7vw,1.35rem);line-height:1.25;min-height:44px;padding:10px 12px;display:flex;align-items:center;box-sizing:border-box}.menu__cta{min-height:44px;padding:9px 14px;font-size:.65rem;letter-spacing:.1em}.header-contact{min-height:44px;padding:8px 12px;font-size:.65rem;letter-spacing:.1em}.header.is-open .header-contact{display:none}}
 /* Bouton d’en-tête : compact sur smartphone, sans changer la taille tactile. */
-@media(max-width:760px){.header .header__inner .header__cta{font-size:10px!important;letter-spacing:.08em!important;padding:0 10px!important;min-width:0!important;width:auto!important;flex:0 0 auto!important;height:44px!important;min-height:44px!important;line-height:1!important;box-sizing:border-box!important}.header .header__inner{gap:10px}.header.is-open .header__inner .header__cta{display:none!important}}
-@media(max-width:760px){.header .header__inner a.header__cta{border:0!important;background:transparent!important;padding:0!important;width:auto!important;min-width:0!important;max-width:105px!important;min-height:44px!important;height:44px!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;color:var(--cream)!important}.header__cta-label{display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--gold);padding:6px 9px;font-size:10px;line-height:1;letter-spacing:.06em;white-space:nowrap;min-height:28px}.header__cta.is-active .header__cta-label{color:#111;background:#dbb87e}.header.is-open .header__inner a.header__cta{display:none!important}}
+@media(max-width:760px){.header .header__inner .header-contact{font-size:10px!important;letter-spacing:.08em!important;padding:0 10px!important;min-width:0!important;width:auto!important;flex:0 0 auto!important;height:44px!important;min-height:44px!important;line-height:1!important;box-sizing:border-box!important}.header .header__inner{gap:10px}.header.is-open .header__inner .header-contact{display:none!important}}
+@media(max-width:760px){.header .header__inner a.header-contact{border:0!important;background:transparent!important;padding:0!important;width:auto!important;min-width:0!important;max-width:105px!important;min-height:44px!important;height:44px!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;color:var(--cream)!important}.header-contact-label{display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--gold);padding:6px 9px;font-size:10px;line-height:1;letter-spacing:.06em;white-space:nowrap;min-height:28px}.header-contact.is-active .header-contact-label{color:#111;background:#dbb87e}.header.is-open .header__inner a.header-contact{display:none!important}}
+/* Cadre unique porté par le libellé ; le lien extérieur reste sans bordure. */
+.header .header__inner .header-contact{display:inline-flex;align-items:center;justify-content:center;flex:none;min-height:44px;border:0!important;outline:0;background:none!important;padding:0!important;box-shadow:none!important;color:var(--cream);font-family:var(--font-ui);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase}.header-contact-label{display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--gold);padding:14px 32px;min-height:52px;line-height:1.2}.header-contact:hover .header-contact-label,.header-contact.is-active .header-contact-label{background:#dbb87e;color:#111}.header-contact:focus-visible{outline:1px solid var(--gold);outline-offset:3px}@media(max-width:1080px){.header-contact-label{padding:6px 9px;min-height:28px;font-size:10px;letter-spacing:.06em}.header .header__inner .header-contact{min-height:44px;max-width:none!important}.header.is-open .header__inner .header-contact{display:none!important}}
 </style>
