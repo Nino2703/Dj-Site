@@ -85,12 +85,12 @@ const submit = async () => {
     <UiPageHero
       eyebrow="Booking & collaborations"
       title="Contacter"
-      intro="Un projet, une soirée, une envie musicale ? Parlons ensemble de votre événement."
+      intro="Une demande de devis, une disponibilité ou une question ? Contactez Nino directement."
     />
 
     <section class="section contact">
       <div class="contact__inner container">
-        <aside class="contact__info"><div class="contact-process"><span class="eyebrow">De la première rencontre au jour J</span><h2 class="display title-lg">Construisons ensemble votre événement.</h2><ol><li><span>01</span><div><h3>Prise de contact</h3><p>Présentez votre projet et vos premières envies.</p></div></li><li><span>02</span><div><h3>Faisons connaissance</h3><p>Un échange téléphonique pour comprendre vos attentes et définir l’ambiance musicale.</p></div></li><li><span>03</span><div><h3>Une proposition personnalisée</h3><p>Une prestation adaptée à votre événement, avec une visite du lieu si nécessaire.</p></div></li><li><span>04</span><div><h3>Place à la musique</h3><p>Les derniers préparatifs, puis le plaisir de partager votre événement.</p></div></li></ol><a class="contact-mail" href="mailto:contact@ninoarangio.com"><Mail :size="18"/> contact@ninoarangio.com</a></div></aside>
+        <aside class="contact__info"><div class="contact-process"><span class="eyebrow">De la première rencontre au jour J</span><h2 class="display title-lg">Les étapes de votre réservation.</h2><ol><li><span>01</span><div><h3>Prise de contact</h3><p>Présentez votre projet et vos premières envies.</p></div></li><li><span>02</span><div><h3>Faisons connaissance</h3><p>Un échange téléphonique pour comprendre vos attentes et définir l’ambiance musicale.</p></div></li><li><span>03</span><div><h3>Une proposition personnalisée</h3><p>Une prestation adaptée à votre événement, avec une visite du lieu si nécessaire.</p></div></li><li><span>04</span><div><h3>Place à la musique</h3><p>Les derniers préparatifs, puis le plaisir de partager votre événement.</p></div></li></ol><a class="contact-mail" href="mailto:contact@ninoarangio.com"><Mail :size="18"/> contact@ninoarangio.com</a></div></aside>
 
         <div id="reservation" class="contact__form-wrap">
           <div v-if="status === 'sent'" class="contact__success" role="status">
@@ -101,7 +101,7 @@ const submit = async () => {
           </div>
 
           <form v-else class="form" @submit.prevent="submit">
-            <div class="form__intro"><span class="eyebrow">Votre événement</span><h2 class="display title-md">Imaginons ensemble votre événement.</h2><p>Les champs marqués d’un astérisque sont obligatoires.</p></div>
+            <div class="form__intro"><span class="eyebrow">Votre événement</span><h2 class="display title-md">Présentez votre projet.</h2><p>Les champs marqués d’un astérisque sont obligatoires.</p></div>
             <div class="form__grid">
               <div class="field">
                 <label for="name">Nom & prénom *</label>
