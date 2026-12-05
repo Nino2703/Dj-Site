@@ -10,15 +10,15 @@ const sharedEvent = computed(() => agendaEvents.value.find(e => e.id === route.q
 const eventUrl = (e: AgendaEvent) => new URL('/agenda?event='+encodeURIComponent(e.id), requestUrl.origin).href
 const photoIds: Record<string,string> = {
  'sainte-barbe-les-touches-2026':'photo-1470225620780-dba8ba36b745', 'event-2026-12-12':'photo-1581417478175-a9ef18f210c2',
- 'event-2026-12-17':'photo-1774543369214-adfd6e176641', 'event-2027-01-15':'photo-1768508947879-848db5ef3df9', 'event-2027-01-23':'photo-1768508949454-cafdd83620fb', 'event-2027-01-29':'photo-1768508665663-fa483a0cb208',
+ 'event-2026-12-17':'/images/b4-1.jpg', 'event-2027-01-15':'/images/b4-2.jpg', 'event-2027-01-23':'/images/b4-3.jpg', 'event-2027-01-29':'/images/b4-4.jpg',
  'event-2027-01-30':'photo-1768508949307-044ec3c1836a', 'event-2027-02-06':'photo-1571266028243-d220c6a7edbf',
  'event-2027-05-08':'photo-1788156417100-7b82cc248d3c', 'event-2027-05-22':'photo-1648154164366-d067faecdc51', 'event-2027-07-17':'photo-1706742896803-4f6ffb07db1c', 'event-2027-09-25':'photo-1704455308461-1e18a7e11d28'
 }
-const stock = (id:string) => 'https://images.unsplash.com/'+id
+const stock = (id:string) => id.startsWith('/') ? id : 'https://images.unsplash.com/'+id
 const photoSource = (e:AgendaEvent) => photoIds[e.id] ? stock(photoIds[e.id]!) : e.image || stock(e.visibility==='private' && /mariage/i.test(e.title) ? 'photo-1648154164366-d067faecdc51' : 'photo-1470225620780-dba8ba36b745')
 const resizePhoto = (src:string,w:number,h:number) => src.startsWith('https://images.unsplash.com/') ? src.split('?')[0]+'?w='+w+'&h='+h+'&fit=crop&auto=format&q=85' : src
 const thumb = (e:AgendaEvent) => resizePhoto(photoSource(e),320,240)
-const eventImage = (e:AgendaEvent) => resizePhoto(photoSource(e),1200,630)
+const eventImage = (e:AgendaEvent) => new URL(resizePhoto(photoSource(e),1200,630),requestUrl.origin).href
 const shareDialog = ref<HTMLDialogElement|null>(null)
 const shareTrigger = ref<HTMLButtonElement|null>(null)
 const shareItem = ref<AgendaEvent|null>(null)
@@ -33,7 +33,11 @@ const compact = (date:string) => new Date(date).toISOString().replace(/[-:]/g,''
 const location = (e:AgendaEvent) => [e.venue,e.address,e.city].filter(Boolean).join(', ')
 const hasUnconfirmedHours = (e:AgendaEvent) => /Horaire (de fin )?à confirmer\./.test(e.description || '')
 const timeLabel = (e:AgendaEvent) => (e.description || '').includes('Horaire à confirmer.') ? 'Horaire à confirmer' : (e.description || '').includes('Horaire de fin à confirmer.') ? 'À partir de '+safeDate(e.start,{timeStyle:'short'}) : safeDate(e.start,{timeStyle:'short'})+' – '+safeDate(e.end,{timeStyle:'short'})+(e.start.slice(0,10)!==e.end.slice(0,10)?' (le lendemain)':'')
-const shareText = (e:AgendaEvent) => [e.title+' — NINO ARANGIO',safeDate(e.start,{dateStyle:'full'}),timeLabel(e),location(e),e.description||'DJ set — NINO ARANGIO'].join('\n')
+const isB4 = (e:AgendaEvent) => /B4 Sauna Club/i.test(e.venue || e.title)
+const isBarbe = (e:AgendaEvent) => /Sainte-Barbe/i.test(e.title)
+const accessLabel = (e:AgendaEvent) => isB4(e) ? 'Adult only · Public' : isBarbe(e) ? '' : e.preview ? 'Accès à confirmer' : 'Public'
+const eventDescription = (e:AgendaEvent) => isBarbe(e) && e.id==='sainte-barbe-les-touches-2026' ? 'DJ set à l’occasion de la Sainte-Barbe.' : e.description
+const shareText = (e:AgendaEvent) => [e.title+' — NINO ARANGIO',safeDate(e.start,{dateStyle:'full'}),timeLabel(e),location(e),eventDescription(e)||'DJ set — NINO ARANGIO'].join('\n')
 useSeoMeta({
   ogTitle: () => sharedEvent.value ? sharedEvent.value.title+' | NINO ARANGIO' : 'Agenda | NINO ARANGIO',
   ogDescription: () => sharedEvent.value ? shareText(sharedEvent.value).replace(/\n/g,' · ') : 'Retrouvez les prochaines dates de NINO ARANGIO.',
@@ -117,15 +121,14 @@ const references: {name:string;logo?:string;dark?:boolean;keyWhite?:boolean}[] =
     "name": "Le Bagadou"
   },
   {
-    "name": "Le Maximo"
+    "name": "Máximo Club", "logo": "/images/maximo.svg"
   },
   {
     "name": "Ruin Bar",
     "logo": "https://ruinbarbouffay.fr/wp-content/uploads/2022/03/cropped-logo-R-04-1024x504.png"
   },
   {
-    "name": "Ribouldingue",
-    "logo": "https://res.cloudinary.com/shotgun/image/upload/c_limit%2Cw_384/fl_lossy/f_auto/q_auto/production/artworks/23-08-RIBOUL-Logo_graine%CC%81_Ribouldingue-HD-01-grain_ogiftv.png"
+    "name": "La Ribouldingue", "logo": "/images/ribouldingue.svg"
   },
   {
     "name": "Amaya"
@@ -138,16 +141,16 @@ const references: {name:string;logo?:string;dark?:boolean;keyWhite?:boolean}[] =
     "name": "Pride de Nantes · Char B4 Sauna Club", "logo": "https://media-infonantes.nantesmetropole.fr/banque/public/images/asso/4443.png", "keyWhite": true
   },
   {
-    "name": "Hotel Lido San Lorenzo · Noto"
+    "name": "Lido San Lorenzo · Noto", "logo": "/images/sanlorenzo.svg"
   },
   {
-    "name": "Les Krapados"
+    "name": "Les Krapados", "logo": "/images/krapados.svg"
   }
 ]
 const failedLogos = ref<Record<string, boolean>>({})
 const referencesPaused = ref(false)
 const thumbErrors = ref<Record<string,boolean>>({})
-const venuePlaces: Record<string,string> = {'Dockside':'Saint-Herblain','B4 Sauna Club':'Sainte-Luce-sur-Loire','Les Nantais':'Saint-Herblain','La Fraterne':'Couëron','Le Graslin de Folie':'Nantes','Le Corneille':'Nantes','Le Maximo':'Nantes','Ruin Bar':'Nantes','Amaya':'Nantes','Les Krapados':'Saint-Lyphard','Hyundai Saint-Nazaire':'Saint-Nazaire'}
+const venuePlaces: Record<string,string> = {'Dockside':'Saint-Herblain','B4 Sauna Club':'Sainte-Luce-sur-Loire','Les Nantais':'Saint-Herblain','La Fraterne':'Couëron','Le Graslin de Folie':'Nantes','Le Corneille':'Nantes','Máximo Club':'Nantes','La Ribouldingue':'Nantes','Ruin Bar':'Nantes','Amaya':'Nantes','Les Krapados':'Saint-Lyphard','Hyundai Saint-Nazaire':'Saint-Nazaire'}
 const venueLabel = (name:string) => name.includes(' · ') ? name.replace(' · ',' - ') : name==='Hyundai Saint-Nazaire' ? 'Hyundai - Saint-Nazaire' : venuePlaces[name] ? name+' - '+venuePlaces[name] : name
 const venueCountry = (name:string) => /Praja/i.test(name) ? 'Les Pouilles - Italie' : /Pura Vita|San Lorenzo/i.test(name) ? 'Sicile - Italie' : 'France'
 const referenceRows = computed(()=>[references.filter((_,i)=>i%2===0),references.filter((_,i)=>i%2===1)])
@@ -166,7 +169,7 @@ const privateType = (e:AgendaEvent) => /mariage/i.test(e.title) ? 'Mariage' : /a
             <button v-for="e in upcoming" :key="e.id" type="button" class="date" :aria-pressed="selected?.id===e.id" @click="openEvent(e,$event)">
               <span class="date__day"><strong>{{ safeDate(e.start,{day:'numeric'}) }}</strong><span>{{ safeDate(e.start,{month:'short',year:'numeric'}) }}</span></span>
               <span class="date__thumb"><img :src="thumbErrors[e.id] ? stock('photo-1470225620780-dba8ba36b745') : thumb(e)" alt="Photo illustrative" loading="lazy" width="80" height="60" @error="thumbErrors[e.id]=true"/></span>
-              <span class="date__text"><strong>{{ e.visibility==='private'?'PRIVATE':e.title }}</strong><small v-if="e.visibility==='private'">{{ privateType(e) }}</small><small v-else>{{ [e.venue && !e.title.includes(e.venue) ? e.venue : '', e.city, timeLabel(e), e.preview ? 'Accès à confirmer' : 'Public'].filter(Boolean).join(' · ') }}</small></span><ChevronRight :size="20" aria-hidden="true"/>
+              <span class="date__text"><strong>{{ e.visibility==='private'?'PRIVATE':e.title }}</strong><small v-if="e.visibility==='private'">{{ privateType(e) }}</small><small v-else>{{ [e.venue && !e.title.includes(e.venue) ? e.venue : '', e.city, timeLabel(e), accessLabel(e)].filter(Boolean).join(' · ') }}</small></span><ChevronRight :size="20" aria-hidden="true"/>
             </button>
           </div>
         </div>
@@ -179,14 +182,14 @@ const privateType = (e:AgendaEvent) => /mariage/i.test(e.title) ? 'Mariage' : /a
         <div v-else ref="panel" tabindex="-1" class="agenda__panel" @keydown.esc="closeEvent">
           <template v-if="selected">
             <button class="close" type="button" aria-label="Fermer les détails" @click="closeEvent"><X :size="20"/></button>
-            <figure class="event-cover"><img :src="thumbErrors[selected.id] ? stock('photo-1470225620780-dba8ba36b745') : eventImage(selected)" alt="Photo illustrative de l’événement" @error="thumbErrors[selected.id]=true"/><figcaption>Photo illustrative · Unsplash</figcaption></figure>
-            <span class="eyebrow">{{ selected.preview?'Accès à confirmer':selected.visibility==='public'?'Événement public':'Événement privé' }}</span>
+            <figure class="event-cover"><img :src="thumbErrors[selected.id] ? stock('photo-1470225620780-dba8ba36b745') : eventImage(selected)" alt="Photo illustrative de l’événement" @error="thumbErrors[selected.id]=true"/><figcaption>Photo illustrative</figcaption></figure>
+            <span class="eyebrow">{{ selected.visibility==='private'?'Événement privé':isB4(selected)?'Adult only · Public':isBarbe(selected)?'Événement public':selected.preview?'Accès à confirmer':'Événement public' }}</span>
             <h2 class="display title-md">{{ selected.visibility==='private'?'Événement privé':selected.title }}</h2>
             <p class="info"><CalendarDays :size="18"/> {{ safeDate(selected.start,{dateStyle:'full'}) }}</p>
             <template v-if="selected.visibility==='public'">
               <p class="info"><Clock :size="18"/> {{ timeLabel(selected) }}</p>
               <p class="info"><MapPin :size="18"/> {{ location(selected) }}</p>
-              <p v-if="selected.description">{{ selected.description }}</p>
+              <p v-if="eventDescription(selected)">{{ eventDescription(selected) }}</p>
               <h3><Navigation :size="18"/> Y aller</h3>
               <small v-if="!selected.address && !selected.venue">Itinéraire vers la commune uniquement : adresse exacte à confirmer.</small>
               <div class="actions"><a :href="maps(selected)" target="_blank" rel="noopener noreferrer">Google Maps</a><a :href="apple(selected)" target="_blank" rel="noopener noreferrer">Apple Plans</a><a :href="waze(selected)" target="_blank" rel="noopener noreferrer">Waze</a></div>
@@ -224,7 +227,7 @@ const privateType = (e:AgendaEvent) => /mariage/i.test(e.title) ? 'Mariage' : /a
         <h2 id="share-heading" class="display title-md">Partager l’événement</h2>
         <article class="share-preview">
           <div class="share-image"><img :src="eventImage(shareItem)" alt="Photographie illustrative de l’événement" width="1200" height="630" loading="lazy" decoding="async"/></div>
-          <div class="share-summary"><strong>{{ shareItem.title }}</strong><small>{{ safeDate(shareItem.start,{dateStyle:'long'}) }} · {{ timeLabel(shareItem) }}</small><small>{{ location(shareItem) }}</small><p>{{ shareItem.description }}</p><small>NINO ARANGIO</small></div>
+          <div class="share-summary"><strong>{{ shareItem.title }}</strong><small>{{ safeDate(shareItem.start,{dateStyle:'long'}) }} · {{ timeLabel(shareItem) }}</small><small>{{ location(shareItem) }}</small><p>{{ eventDescription(shareItem) }}</p><small>NINO ARANGIO</small></div>
         </article>
         <div class="share-options">
           <button type="button" @click="nativeShare(shareItem)"><Share2 :size="19"/>Partager</button>
