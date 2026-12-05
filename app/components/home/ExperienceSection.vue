@@ -4,7 +4,8 @@ import { events, photos, steps } from '~/data/site'
 
 withDefaults(defineProps<{ showProcess?: boolean }>(), { showProcess: true })
 const icons = { disc: Disc3, sun: Sun, wine: Wine } as const
-const isPreview = computed(() => useRoute().path === '/')
+const route = useRoute()
+const isPreview = computed(() => route.path === '/')
 const serviceCopy = {
   etablissement: { types: 'Bars · Restaurants · Discothèques · Beach clubs', preview: 'Une programmation musicale adaptée à votre établissement, à votre clientèle et à chaque moment de la journée.', paragraphs: ['Nino accompagne les établissements dans leur programmation musicale, à l’occasion de rendez-vous réguliers, de soirées thématiques ou d’événements ponctuels.', 'Du set lounge en terrasse à une soirée clubbing, sa culture musicale lui permet de proposer une programmation en accord avec l’identité de l’établissement, sa clientèle et les différents temps forts de la journée ou de la soirée.'] },
   professionnel: { types: 'Soirées d’entreprise · Inaugurations · Lancements de collection · Cocktails · Séminaires', preview: 'Une ambiance musicale en accord avec votre image et les temps forts de votre événement.', paragraphs: ['La musique contribue pleinement à l’ambiance et à l’identité d’un événement professionnel.', 'Nino adapte sa programmation au format de l’événement, à l’image de l’entreprise et aux attentes des organisateurs. D’une ambiance musicale discrète lors d’un cocktail à un DJ set plus festif, il accompagne les différents temps forts de l’événement.'] },
@@ -21,6 +22,7 @@ const copyFor = (category: string) => serviceCopy[category as keyof typeof servi
         <h2 id="experience-title" v-reveal="100" class="display title-lg">
           {{ isPreview ? 'Des DJ sets à votre image' : 'Les prestations' }}
         </h2>
+        <div v-if="!isPreview" class="experience__intro"><p class="experience__tagline">Des univers différents, une même envie : faire vibrer le public.</p><p>Nino puise dans sa grande culture musicale pour passer du lounge aux sonorités latino, afro, house ou électro, selon le lieu et les attentes. Observateur et intuitif, il ajuste ses sélections à l’énergie du public, avec une envie constante : emporter les gens avec lui et partager un moment de musique.</p></div>
       </header>
 
       <div class="cards">
@@ -276,4 +278,5 @@ const copyFor = (category: string) => serviceCopy[category as keyof typeof servi
 .card__expand svg.is-expanded { transform:rotate(180deg); }
 @media(prefers-reduced-motion:reduce){.card__expand svg{transition:none}}
 .experience{position:relative;isolation:isolate;overflow:hidden}.experience::after{content:'';position:absolute;z-index:-1;right:-175px;top:-190px;width:min(650px,85vw);aspect-ratio:1;border:1px solid #dbb87e45;border-radius:50%;pointer-events:none}.card{border-color:#dbb87e30}.card__body{display:flex;gap:12px}.card__body .card__title{font-size:clamp(1.25rem,1.8vw,1.65rem);margin:0}.card__body .card__types{color:var(--gold);font-size:.86rem;line-height:1.5}.card__description{display:grid;gap:12px}.card__description p,.card__teaser{font-size:.95rem;line-height:1.65}.experience__more{display:flex;justify-content:center;margin-top:28px}.experience__more .btn{white-space:normal;text-align:center}.card__icon{display:none}@media(min-width:761px){.cards{grid-auto-rows:auto}.card{grid-row:auto;grid-template-rows:auto 1fr}.card__body{grid-row:auto;display:flex}.card__media{aspect-ratio:16/10}}@media(max-width:760px){.experience::after{right:-180px;top:-90px}.card__body{padding:20px}.card__media{aspect-ratio:16/9}}
+.experience__intro{display:grid;gap:10px;max-width:78ch}.experience__intro p{margin:0;color:var(--muted);line-height:1.7}.experience__intro .experience__tagline{font-family:var(--font-display);font-size:clamp(1.1rem,2vw,1.5rem);color:var(--gold)}
 </style>
