@@ -18,7 +18,7 @@ const visible=computed(()=>publicExperiences.value.filter(e=>(category.value==='
       <span class="eyebrow journal-label">Le journal</span>
       <h1 class="display">Suivre<span>.</span></h1>
       <p class="journal-tagline">Des moments uniques, des souvenirs en musique.</p>
-      <p class="lead">Les lieux, les rencontres et les ambiances qui rythment mon parcours musical.</p>
+      <p class="lead">Retour sur les événements et les collaborations qui jalonnent le parcours de Nino Arangio.</p>
       <a href="#journal" class="journal-scroll">Explorer les expériences <ArrowDown :size="17" :stroke-width="1.5"/></a>
     </div>
     <span class="hero-credit">Visuel d’illustration</span>
