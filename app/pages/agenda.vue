@@ -118,7 +118,7 @@ const references: {name:string;logo?:string;dark?:boolean;keyWhite?:boolean;whit
     "name": "Le Corneille", "logo": "/images/corneille.svg"
   },
   {
-    "name": "Le Bagadou"
+    "name": "Le Bagadou", "logo": "/images/bagadou.svg"
   },
   {
     "name": "Máximo Club", "logo": "/images/maximo.svg"
@@ -131,21 +131,20 @@ const references: {name:string;logo?:string;dark?:boolean;keyWhite?:boolean;whit
     "name": "La Ribouldingue", "logo": "/images/ribouldingue.svg"
   },
   {"name":"Restaurant Lucciola · Nantes","logo":"https://lucciola-trattoria.com/wp-content/uploads/2023/09/LUCCIOLA_LUCIOLE_BLANC_PNG.png"},
-  {"name":"Giorgio · Sainte-Luce-sur-Loire"},
-  {"name":"O’Bock · Sainte-Luce-sur-Loire"},
+  {"name":"Giorgio Ristorante · Nantes","logo":"https://giorgio-restaurant-nantes.fr/wp-content/uploads/2020/06/logo-giorgio-ristorante@4x-300x300.png"},
   {"name":"Bateaux Nantais · Nantes","logo":"https://bateaux-nantais.fr/assets/front/images/logo-bateaux-nantais-carre.png"},
   {
     "name": "Hyundai Saint-Nazaire",
-    "logo": "https://www.citypng.com/public/uploads/preview/hyundai-black-logo-icon-sign-png-701751694968760rq3ffabuwp.png"
+    "logo": "https://upload.wikimedia.org/wikipedia/commons/4/44/Hyundai_Motor_Company_logo.svg"
   },
   {
-    "name": "Pride de Nantes · Char B4 Sauna Club", "logo": "https://media-infonantes.nantesmetropole.fr/banque/public/images/asso/4443.png", "keyWhite": true, "whiteDark": true
+    "name": "Pride de Nantes · Char B4 Sauna Club", "logo": "https://app.assoconnect.com/services/storage?id=4839355&type=picture&secret=nHvrrFDb8cZNkrHMIsMANGDncqu1rVXbJyPp8DW4&timestamp=1776707686", "keyWhite": true, "whiteDark": true
   },
   {
     "name": "Lido San Lorenzo · Noto", "logo": "https://www.lidosanlorenzo.it/wp-content/uploads/2025/04/logo@white.png"
   },
   {
-    "name": "Les Krapados", "logo": "/images/krapados.svg"
+    "name": "Les Krapados", "logo": "https://api.cloudly.space/resize/cropratio/640/640/75/aHR0cHM6Ly9yZXNlcnZhdGlvbi5sYWJhdWxlLWd1ZXJhbmRlLmNvbS9tZWRpYXMvaW1hZ2VzL3ByZXN0YXRhaXJlcy9rcmFwYWRvcy1yZXN0YXVyYW50LWxvZ28tMjA0MDQ4NS5qcGc%3D/image.webp"
   }
 ]
 const failedLogos = ref<Record<string, boolean>>({})
@@ -257,4 +256,5 @@ const privateType = (e:AgendaEvent) => /mariage/i.test(e.title) ? 'Mariage' : /a
 .date{color:var(--gold);border-bottom-color:var(--line);min-height:82px}.date__day strong,.date__text strong,.date>svg{color:var(--gold)}.date__day span,.date__text small{color:var(--muted)}.date__thumb{background:#151515;width:100%;border-radius:0}.date__thumb img{display:block;width:100%;height:100%;object-fit:cover;filter:grayscale(1)}.date__text{min-width:0;gap:4px}.date__text small{line-height:1.45}.date:has(.date__thumb){grid-template-columns:60px 76px minmax(0,1fr) 18px}.venue-window--reverse{border-top:0}.venue-window--reverse .venue-track{animation-direction:reverse;animation-delay:-19s}.venue-window .venue-track{animation-duration:52s}@media(max-width:420px){.date:has(.date__thumb){grid-template-columns:50px 56px minmax(0,1fr) 14px;gap:9px}.date__day span{font-size:.75rem}.date__text small{font-size:.78rem}.date__text strong{font-size:.95rem}}
 .venue-group li{gap:6px;min-height:112px;min-width:150px;max-width:220px}.venue-group li img{height:64px;width:124px}.venue-group li .venue-label{font-size:.85rem;line-height:1.25;max-width:220px}.venue-country{font-size:.72rem;color:var(--muted);letter-spacing:.03em}.venue-window{padding-block:16px}.venue-group{gap:clamp(28px,4vw,70px);padding-right:clamp(28px,4vw,70px)}
 .venue-group li img.logo-light-dark{filter:url(#venue-light-dark)!important}.venue-group li img.logo-key-white.logo-light-dark{filter:url(#venue-white-key) url(#venue-light-dark)!important}
+.venue-group li img{width:150px;height:88px;image-rendering:auto}.venue-group li img[alt="Les Krapados"]{height:88px;width:88px;clip-path:circle(48%)}.venue-group li img[alt="Máximo Club"]{filter:contrast(1.18)!important}.venue-group li img[alt="Atlantic Beach · La Baule"]{width:100px;height:96px}.venue-group li img[alt="Hyundai Saint-Nazaire"]{width:172px;height:76px}.venue-group li img[alt="Pride de Nantes · Char B4 Sauna Club"]{width:170px;height:88px}.venue-group li{min-height:136px}
 </style>
