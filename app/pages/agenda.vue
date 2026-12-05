@@ -118,10 +118,10 @@ const references: {name:string;logo?:string;dark?:boolean;keyWhite?:boolean;whit
     "name": "Le Corneille", "logo": "/images/corneille.svg"
   },
   {
-    "name": "Le Bagadou", "logo": "/images/bagadou.svg"
+    "name": "Le Bagadou", "logo": "/images/bagadou-hd.svg"
   },
   {
-    "name": "Máximo Club", "logo": "/images/maximo.svg"
+    "name": "Máximo Club", "logo": "/images/maximo-hd-v3.svg"
   },
   {
     "name": "Ruin Bar",
@@ -144,7 +144,7 @@ const references: {name:string;logo?:string;dark?:boolean;keyWhite?:boolean;whit
     "name": "Lido San Lorenzo · Noto", "logo": "https://www.lidosanlorenzo.it/wp-content/uploads/2025/04/logo@white.png"
   },
   {
-    "name": "Les Krapados", "logo": "https://api.cloudly.space/resize/cropratio/640/640/75/aHR0cHM6Ly9yZXNlcnZhdGlvbi5sYWJhdWxlLWd1ZXJhbmRlLmNvbS9tZWRpYXMvaW1hZ2VzL3ByZXN0YXRhaXJlcy9rcmFwYWRvcy1yZXN0YXVyYW50LWxvZ28tMjA0MDQ4NS5qcGc%3D/image.webp"
+    "name": "Les Krapados", "logo": "/images/krapados-original.png"
   }
 ]
 const failedLogos = ref<Record<string, boolean>>({})
@@ -209,7 +209,7 @@ const privateType = (e:AgendaEvent) => /mariage/i.test(e.title) ? 'Mariage' : /a
         <span class="eyebrow">Références</span>
         <h2 id="venue-references-title" class="display title-lg">Ils lui ont fait confiance.</h2>
         <p>Une sélection de lieux où Nino a partagé sa passion pour la musique.</p>
-        <svg aria-hidden="true" width="0" height="0" style="position:absolute"><defs><filter id="venue-white-key" color-interpolation-filters="sRGB"><feColorMatrix in="SourceGraphic" type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  -3 -3 -3 1 8.7" result="keyed"/><feComposite in="keyed" in2="SourceAlpha" operator="in"/></filter><filter id="venue-light-dark" color-interpolation-filters="sRGB"><feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -2 -2 -2 0 1.2" result="dark"/><feComposite in="dark" in2="SourceAlpha" operator="in" result="mask"/><feFlood flood-color="white" result="white"/><feComposite in="white" in2="mask" operator="in" result="whiteText"/><feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="whiteText"/></feMerge></filter></defs></svg>
+        <svg aria-hidden="true" width="0" height="0" style="position:absolute"><defs><filter id="venue-white-key" color-interpolation-filters="sRGB"><feColorMatrix in="SourceGraphic" type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  -3 -3 -3 1 8.7" result="keyed"/><feComposite in="keyed" in2="SourceAlpha" operator="in"/></filter><filter id="venue-light-dark" color-interpolation-filters="sRGB"><feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -2 -2 -2 0 1.2" result="dark"/><feComposite in="dark" in2="SourceAlpha" operator="in" result="mask"/><feFlood flood-color="white" result="white"/><feComposite in="white" in2="mask" operator="in" result="whiteText"/><feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="whiteText"/></feMerge></filter><filter id="venue-nosig" color-interpolation-filters="sRGB"><feColorMatrix in="SourceGraphic" type="matrix" values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 -3 -3 -3 1 8.7" result="keyed"/><feComposite in="keyed" in2="SourceAlpha" operator="in" result="base"/><feColorMatrix in="base" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -2 -2 -2 0 2.4" result="dark"/><feComposite in="dark" in2="base" operator="in" result="mask"/><feFlood flood-color="white" result="white"/><feComposite in="white" in2="mask" operator="in" result="letters"/><feMerge><feMergeNode in="base"/><feMergeNode in="letters"/></feMerge></filter></defs></svg>
         <div v-for="(row, index) in referenceRows" :key="index" class="venue-window" :class="{ 'is-paused': referencesPaused, 'venue-window--reverse': index===1 }">
           <div class="venue-track">
             <ul v-for="group in 2" :key="group" class="venue-group" :aria-hidden="group === 2 ? 'true' : undefined">
@@ -255,6 +255,7 @@ const privateType = (e:AgendaEvent) => /mariage/i.test(e.title) ? 'Mariage' : /a
 .venue-group li img{background:transparent!important;filter:none!important;padding:0;border-radius:0;width:145px;height:78px;object-fit:contain;drop-shadow:none}.venue-group li img.logo-key-white{filter:url(#venue-white-key)!important}.venue-group li{min-width:140px}.venue-group li span{font-size:.85rem;white-space:normal;max-width:180px;text-align:center}.venue-references p{margin-bottom:22px}.venue-window{padding-block:24px}
 .date{color:var(--gold);border-bottom-color:var(--line);min-height:82px}.date__day strong,.date__text strong,.date>svg{color:var(--gold)}.date__day span,.date__text small{color:var(--muted)}.date__thumb{background:#151515;width:100%;border-radius:0}.date__thumb img{display:block;width:100%;height:100%;object-fit:cover;filter:grayscale(1)}.date__text{min-width:0;gap:4px}.date__text small{line-height:1.45}.date:has(.date__thumb){grid-template-columns:60px 76px minmax(0,1fr) 18px}.venue-window--reverse{border-top:0}.venue-window--reverse .venue-track{animation-direction:reverse;animation-delay:-19s}.venue-window .venue-track{animation-duration:52s}@media(max-width:420px){.date:has(.date__thumb){grid-template-columns:50px 56px minmax(0,1fr) 14px;gap:9px}.date__day span{font-size:.75rem}.date__text small{font-size:.78rem}.date__text strong{font-size:.95rem}}
 .venue-group li{gap:6px;min-height:112px;min-width:150px;max-width:220px}.venue-group li img{height:64px;width:124px}.venue-group li .venue-label{font-size:.85rem;line-height:1.25;max-width:220px}.venue-country{font-size:.72rem;color:var(--muted);letter-spacing:.03em}.venue-window{padding-block:16px}.venue-group{gap:clamp(28px,4vw,70px);padding-right:clamp(28px,4vw,70px)}
-.venue-group li img.logo-light-dark{filter:url(#venue-light-dark)!important}.venue-group li img.logo-key-white.logo-light-dark{filter:url(#venue-white-key) url(#venue-light-dark)!important}
-.venue-group li img{width:150px;height:88px;image-rendering:auto}.venue-group li img[alt="Les Krapados"]{height:88px;width:88px;clip-path:circle(48%)}.venue-group li img[alt="Máximo Club"]{filter:contrast(1.18)!important}.venue-group li img[alt="Atlantic Beach · La Baule"]{width:100px;height:96px}.venue-group li img[alt="Hyundai Saint-Nazaire"]{width:172px;height:76px}.venue-group li img[alt="Pride de Nantes · Char B4 Sauna Club"]{width:170px;height:88px}.venue-group li{min-height:136px}
+.venue-group li img.logo-light-dark{filter:url(#venue-light-dark)!important}.venue-group li img.logo-key-white.logo-light-dark{filter:url(#venue-nosig)!important}
+.venue-group li img{width:150px;height:88px;image-rendering:auto}.venue-group li img[alt="Les Krapados"]{height:102px;width:102px}.venue-group li img[alt="Máximo Club"]{width:200px;height:96px;filter:none!important}.venue-group li img[alt="Le Bagadou"]{width:200px;height:96px}.venue-group li img[alt="Atlantic Beach · La Baule"]{width:100px;height:96px}.venue-group li img[alt="Hyundai Saint-Nazaire"]{width:172px;height:76px}.venue-group li img[alt="Pride de Nantes · Char B4 Sauna Club"]{width:170px;height:88px}.venue-group li{min-height:136px}
 </style>
+
