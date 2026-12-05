@@ -164,12 +164,12 @@ onBeforeUnmount(() => {
 
       <p class="hero__tagline">
         <span>DJ &amp; Producteur</span>
-        <span class="hero__dot" aria-hidden="true" />
-        <span>House, Afro &amp; Techno</span>
+        
       </p>
 
       <div class="hero__services">
-        <p><span class="hero__description-full">Des DJ sets sur mesure pour les établissements, les événements professionnels et les soirées privées.</span><span class="hero__description-short">DJ sets sur mesure, clubs et événements.</span></p>
+        <p class="hero__signature">Une identité musicale affirmée.<br>Une culture musicale sans frontières.</p>
+        <p><span class="hero__description-full">Des DJ sets sur mesure, pensés pour chaque lieu, chaque événement et chaque public.</span><span class="hero__description-short">Des DJ sets sur mesure, pour chaque public.</span></p>
       </div>
 
       <div class="hero__ctas">
@@ -494,4 +494,6 @@ onBeforeUnmount(() => {
   .hero__sound { bottom:auto; top:calc(76px + clamp(190px,56.25vw,405px) - 58px); right:14px; }
   .hero__line,.hero__tagline,.hero__services,.hero__ctas { animation:none; opacity:1; transform:none; }
 }
+
+.hero__services .hero__signature { color: #dbb87e; font-size: clamp(1.05rem, 1.55vw, 1.5rem); line-height: 1.45; margin-bottom: 12px; }
 </style>
