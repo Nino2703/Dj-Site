@@ -43,7 +43,9 @@ const form = reactive({
   eventType: initialType.value,
   date: typeof route.query.date === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(route.query.date) && !['past','unavailable','pending','booked'].includes(dateStatus(route.query.date)) ? route.query.date : '',
   place: '',
-  guests: '',
+  soundLighting: false,
+  findVenue: false,
+  findVendors: false,
   message: '',
   consent: false,
   website: '' // anti-spam (champ caché)
@@ -88,30 +90,7 @@ const submit = async () => {
 
     <section class="section contact">
       <div class="contact__inner container">
-        <aside class="contact__info">
-          <div class="calendar">
-            <span class="eyebrow">Votre événement</span>
-            <h2 class="display title-md">Choisir votre date</h2>
-            <div class="calendar__header"><button type="button" aria-label="Mois précédent" :disabled="!canPrevious" @click="changeMonth(-1)"><ChevronLeft :size="20"/></button><strong aria-live="polite">{{ monthTitle }}</strong><button type="button" aria-label="Mois suivant" @click="changeMonth(1)"><ChevronRight :size="20"/></button></div>
-            <div class="calendar__grid">
-              <span v-for="d in ['Lun','Mar','Mer','Jeu','Ven','Sam','Dim']" :key="d" class="weekday">{{ d }}</span>
-              <template v-for="(d,i) in days" :key="d || 'blank'+i">
-                <span v-if="!d" aria-hidden="true"/>
-                <button v-else type="button" :class="[dateStatus(d),{selected:form.date===d}]" :disabled="['past','unavailable','pending'].includes(dateStatus(d))" :aria-label="dayLabel(d)+' — '+statusLabel(d)+(dateStatus(d)==='booked'?' — Voir les événements':'')" :aria-pressed="form.date===d || eventDay===d" @click="selectDay(d)">{{ Number(d.slice(-2)) }}<span v-if="dateStatus(d)==='booked'" class="booked-dot" aria-hidden="true"/></button>
-              </template>
-            </div>
-            <section v-if="eventDay" class="calendar-events" aria-label="Événements de la date sélectionnée">
-              <div class="calendar-events__head"><strong>{{ dayLabel(eventDay) }}</strong><button type="button" aria-label="Fermer les événements" @click="eventDay=''">×</button></div>
-              <article v-for="e in dayEvents" :key="e.id" class="calendar-event">
-                <UiPhoto v-if="e.image && e.visibility==='public'" :src="e.image" alt="" :widths="[160,320]" sizes="72px" class="calendar-event__image"/>
-                <div><strong>{{ e.visibility==='private'?'Événement privé':e.title }}</strong><small>{{ e.visibility==='public'?e.city:'Date réservée' }}</small><NuxtLink v-if="e.visibility==='public'" :to="{path:'/agenda',query:{event:e.id}}">Voir les détails <ChevronRight :size="14" aria-hidden="true"/></NuxtLink></div>
-              </article>
-            </section>
-            <div class="calendar__legend"><span><i class="available"/>Disponible</span><span><i class="booked"/>Événement programmé</span><span><i class="unavailable"/>Non disponible</span><span><i class="pending"/>En attente</span><span><i class="unknown"/>À confirmer</span></div>
-            <p class="calendar__note"><CalendarDays :size="17"/> Cliquez sur une date dorée pour découvrir ses événements. Les dates non renseignées sont à confirmer. Une demande ne constitue pas une réservation définitive.</p>
-            <NuxtLink to="/agenda" class="calendar__back">Voir les prochaines dates →</NuxtLink>
-          </div>
-        </aside>
+        <aside class="contact__info"><div class="contact-process"><span class="eyebrow">De la première rencontre au jour J</span><h2 class="display title-lg">Construisons ensemble votre événement.</h2><ol><li><span>01</span><div><h3>Prise de contact</h3><p>Présentez votre projet et vos premières envies.</p></div></li><li><span>02</span><div><h3>Faisons connaissance</h3><p>Un échange téléphonique pour comprendre vos attentes et définir l’ambiance musicale.</p></div></li><li><span>03</span><div><h3>Une proposition personnalisée</h3><p>Une prestation adaptée à votre événement, avec une visite du lieu si nécessaire.</p></div></li><li><span>04</span><div><h3>Place à la musique</h3><p>Les derniers préparatifs, puis le plaisir de partager votre événement.</p></div></li></ol><a class="contact-mail" href="mailto:contact@ninoarangio.com"><Mail :size="18"/> contact@ninoarangio.com</a></div></aside>
 
         <div id="reservation" class="contact__form-wrap">
           <div v-if="status === 'sent'" class="contact__success" role="status">
@@ -146,17 +125,12 @@ const submit = async () => {
                 <label for="date">Date de l'événement *</label>
                 <input id="date" v-model="form.date" type="date" :min="today" required>
               </div>
-              <div class="field">
-                <label for="guests">Nombre d'invités</label>
-                <input id="guests" v-model="form.guests" type="number" min="1" inputmode="numeric" placeholder="Ex. 120">
-              </div>
               <div class="field field--full">
                 <label for="place">Lieu de réception</label>
                 <input id="place" v-model.trim="form.place" type="text" placeholder="Club, ville, lieu privé…">
               </div>
-              <div class="field field--full">
-                <label for="message">Vos envies *</label>
-                <textarea id="message" v-model.trim="form.message" required placeholder="Ambiance souhaitée, styles musicaux, moments clés…" />
+              <fieldset class="field--full needs"><legend>Vos besoins complémentaires</legend><label><input v-model="form.soundLighting" type="checkbox"> Sonorisation &amp; éclairage</label><label><input v-model="form.findVenue" type="checkbox"> Recherche d’un lieu</label><label><input v-model="form.findVendors" type="checkbox"> Recherche de prestataires</label></fieldset><div class="field field--full"><label for="message">Informations complémentaires (facultatif)</label>
+                <textarea id="message" v-model.trim="form.message" placeholder="Ambiance souhaitée, styles musicaux, moments clés…" />
               </div>
             </div>
 
@@ -387,4 +361,5 @@ a.contact__line:hover {
 .calendar-event a{display:inline-flex;align-items:center;gap:4px;color:var(--gold);min-height:32px}
 /* Contact : hiérarchie, respiration et adaptation aux écrans */
 .contact{padding-block:clamp(32px,5vw,76px)}.contact__inner{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(24px,4vw,64px)}.calendar,.contact__form-wrap{background:#0c0c0c;border:1px solid var(--line);padding:clamp(20px,3vw,40px)}.calendar{gap:18px}.calendar h2,.form__intro h2{font-size:clamp(1.45rem,2.4vw,2rem);line-height:1.2;font-weight:400;color:var(--gold);margin:0}.form__intro{padding-bottom:20px;border-bottom:1px solid var(--line)}.form{gap:28px}.form__grid{gap:22px 24px}.field input,.field select,.field textarea{min-height:48px;max-width:100%}.field textarea{min-height:120px}.form__submit{background:var(--gold);color:#000;min-height:50px;padding-inline:24px}.calendar__grid button{border-radius:3px}.calendar__back{display:inline-flex;min-height:44px;align-items:center}.calendar__note{line-height:1.55}@media(max-width:900px){.contact__inner{grid-template-columns:minmax(0,1fr)}}@media(max-width:560px){.calendar,.contact__form-wrap{padding:16px}.form__grid{gap:18px}.form__submit{width:100%}.calendar__grid button{min-height:36px}}
+.contact-process{display:grid;gap:20px;min-width:0}.contact-process h2{margin:0;line-height:1.2}.contact-process ol{list-style:none;margin:0;padding:0}.contact-process li{display:grid;grid-template-columns:48px minmax(0,1fr);gap:14px;padding:22px 0;border-top:1px solid var(--line)}.contact-process li>span{color:var(--gold);font-size:1.55rem;font-family:var(--font-display)}.contact-process h3{margin:0 0 6px;font-size:1rem;color:var(--cream)}.contact-process p{margin:0;color:var(--muted);line-height:1.6}.contact-mail{display:flex;align-items:center;gap:10px;min-height:44px;color:var(--gold);overflow-wrap:anywhere}.needs{border:0;border-top:1px solid var(--line);padding:16px 0 0;margin:0;min-width:0;display:grid;gap:10px}.needs legend{color:var(--gold);padding-right:12px}.needs label{display:flex;align-items:center;gap:10px;min-height:44px;color:var(--cream);font-size:.9rem}.needs input{width:18px;height:18px;accent-color:var(--gold);flex-shrink:0}
 </style>
