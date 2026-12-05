@@ -135,6 +135,16 @@ const references: {name:string;logo?:string;dark?:boolean;keyWhite?:boolean}[] =
 ]
 const failedLogos = ref<Record<string, boolean>>({})
 const referencesPaused = ref(false)
+const photoIds: Record<string,string> = {
+ 'sainte-barbe-les-touches-2026':'photo-1470225620780-dba8ba36b745', 'event-2026-12-12':'photo-1581417478175-a9ef18f210c2',
+ 'event-2026-12-17':'photo-1774543369214-adfd6e176641', 'event-2027-01-15':'photo-1768508947879-848db5ef3df9', 'event-2027-01-23':'photo-1768508949454-cafdd83620fb', 'event-2027-01-29':'photo-1768508665663-fa483a0cb208',
+ 'event-2027-01-30':'photo-1768508949307-044ec3c1836a', 'event-2027-02-06':'photo-1571266028243-d220c6a7edbf',
+ 'event-2027-05-08':'photo-1788156417100-7b82cc248d3c', 'event-2027-05-22':'photo-1648154164366-d067faecdc51', 'event-2027-07-17':'photo-1706742896803-4f6ffb07db1c', 'event-2027-09-25':'photo-1704455308461-1e18a7e11d28'
+}
+const stock = (id:string) => 'https://images.unsplash.com/'+id+'?w=320&h=240&fit=crop&auto=format&q=80'
+const thumb = (e:AgendaEvent) => photoIds[e.id] ? stock(photoIds[e.id]!) : e.image || stock(e.visibility==='private' && /mariage/i.test(e.title) ? 'photo-1648154164366-d067faecdc51' : 'photo-1470225620780-dba8ba36b745')
+const thumbErrors = ref<Record<string,boolean>>({})
+const referenceRows = computed(()=>[references.filter((_,i)=>i%2===0),references.filter((_,i)=>i%2===1)])
 const privateType = (e:AgendaEvent) => /mariage/i.test(e.title) ? 'Mariage' : /anniversaire/i.test(e.title) ? 'Anniversaire' : /entreprise|professionnel/i.test(e.title) ? 'Événement d’entreprise' : 'Réception privée'
 </script>
 <template>
@@ -149,7 +159,7 @@ const privateType = (e:AgendaEvent) => /mariage/i.test(e.title) ? 'Mariage' : /a
           <div v-else class="dates">
             <button v-for="e in upcoming" :key="e.id" type="button" class="date" :aria-pressed="selected?.id===e.id" @click="openEvent(e,$event)">
               <span class="date__day"><strong>{{ safeDate(e.start,{day:'numeric'}) }}</strong><span>{{ safeDate(e.start,{month:'short',year:'numeric'}) }}</span></span>
-              <span v-if="e.image" class="date__thumb"><UiPhoto :src="e.image" alt="" :widths="[160,320]" sizes="76px" /></span>
+              <span class="date__thumb"><img :src="thumbErrors[e.id] ? stock('photo-1470225620780-dba8ba36b745') : thumb(e)" alt="Photo illustrative" loading="lazy" width="80" height="60" @error="thumbErrors[e.id]=true"/></span>
               <span class="date__text"><strong>{{ e.visibility==='private'?'PRIVATE':e.title }}</strong><small v-if="e.visibility==='private'">{{ privateType(e) }}</small><small v-else>{{ [e.venue && !e.title.includes(e.venue) ? e.venue : '', e.city, timeLabel(e), e.preview ? 'Accès à confirmer' : 'Public'].filter(Boolean).join(' · ') }}</small></span><ChevronRight :size="20" aria-hidden="true"/>
             </button>
           </div>
@@ -191,10 +201,10 @@ const privateType = (e:AgendaEvent) => /mariage/i.test(e.title) ? 'Mariage' : /a
         <h2 id="venue-references-title" class="display title-lg">Ils lui ont fait confiance.</h2>
         <p>Une sélection de lieux où Nino a partagé sa passion pour la musique.</p>
         <svg aria-hidden="true" width="0" height="0" style="position:absolute"><defs><filter id="venue-white-key" color-interpolation-filters="sRGB"><feColorMatrix in="SourceGraphic" type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  -3 -3 -3 1 8.7" result="keyed"/><feComposite in="keyed" in2="SourceAlpha" operator="in"/></filter></defs></svg>
-        <div class="venue-window" :class="{ 'is-paused': referencesPaused }">
+        <div v-for="(row, index) in referenceRows" :key="index" class="venue-window" :class="{ 'is-paused': referencesPaused, 'venue-window--reverse': index===1 }">
           <div class="venue-track">
             <ul v-for="group in 2" :key="group" class="venue-group" :aria-hidden="group === 2 ? 'true' : undefined">
-              <li v-for="venue in references" :key="venue.name"><img v-if="venue.logo && !failedLogos[venue.name]" :class="{ 'logo-key-white': venue.keyWhite }" :src="venue.logo" :alt="venue.name" decoding="async" referrerpolicy="no-referrer" @error="failedLogos[venue.name] = true"/><span>{{ venue.name }}</span></li>
+              <li v-for="venue in row" :key="venue.name"><img v-if="venue.logo && !failedLogos[venue.name]" :class="{ 'logo-key-white': venue.keyWhite }" :src="venue.logo" :alt="venue.name" decoding="async" referrerpolicy="no-referrer" @error="failedLogos[venue.name] = true"/><span>{{ venue.name }}</span></li>
             </ul>
           </div>
         </div>
@@ -234,4 +244,5 @@ const privateType = (e:AgendaEvent) => /mariage/i.test(e.title) ? 'Mariage' : /a
 .agenda-invitation{min-width:0;display:grid;gap:16px;align-content:start;padding:clamp(22px,3vw,42px);border:1px solid var(--line);background:linear-gradient(135deg,#14110d,#090909)}.agenda .agenda-invitation h2{font-size:clamp(1.65rem,2.8vw,2.7rem);line-height:1.15;letter-spacing:-.025em;font-weight:400;margin:0;max-width:20ch}.agenda-invitation p{color:var(--muted);line-height:1.7;margin:0;max-width:48ch}.invitation-link{justify-self:start;max-width:100%;white-space:normal;background:#dbb87e;color:#0b0b0b;border:1px solid #dbb87e;min-height:48px;padding:12px 18px;font-size:.75rem;gap:14px;text-align:left}.invitation-link:hover{background:transparent;color:#dbb87e}.agenda__grid{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr)}@media(max-width:900px){.agenda__grid{grid-template-columns:minmax(0,1fr)}.agenda-invitation{padding:24px}}@media(max-width:420px){.invitation-link{justify-self:stretch;font-size:.7rem}}
 .venue-track{animation-duration:90s}.venue-group li{display:grid;justify-items:center;align-content:center;gap:10px;min-width:130px;min-height:105px;font-size:clamp(.85rem,1.4vw,1.1rem);letter-spacing:.02em}.venue-group li img,.pride-reference img{width:136px;height:70px;object-fit:contain;background:#eee;padding:8px;filter:grayscale(1);border-radius:3px}.venue-group li img.logo-dark{background:#151515}.pride-reference{display:flex;align-items:center;justify-content:center;gap:20px;margin:30px auto 0;text-align:left}.pride-reference h3{font-size:1.1rem;margin:5px 0}.pride-reference p{margin:0;color:var(--muted)}@media(max-width:480px){.pride-reference img{width:90px;height:62px}.pride-reference{gap:12px}.venue-group li{min-width:110px}}
 .venue-group li img{background:transparent!important;filter:none!important;padding:0;border-radius:0;width:145px;height:78px;object-fit:contain;drop-shadow:none}.venue-group li img.logo-key-white{filter:url(#venue-white-key)!important}.venue-group li{min-width:140px}.venue-group li span{font-size:.85rem;white-space:normal;max-width:180px;text-align:center}.venue-references p{margin-bottom:22px}.venue-window{padding-block:24px}
+.date{color:var(--gold);border-bottom-color:var(--line);min-height:82px}.date__day strong,.date__text strong,.date>svg{color:var(--gold)}.date__day span,.date__text small{color:var(--muted)}.date__thumb{background:#151515;width:100%;border-radius:0}.date__thumb img{display:block;width:100%;height:100%;object-fit:cover;filter:grayscale(1)}.date__text{min-width:0;gap:4px}.date__text small{line-height:1.45}.date:has(.date__thumb){grid-template-columns:60px 76px minmax(0,1fr) 18px}.venue-window--reverse{border-top:0}.venue-window--reverse .venue-track{animation-direction:reverse;animation-delay:-19s}.venue-window .venue-track{animation-duration:52s}@media(max-width:420px){.date:has(.date__thumb){grid-template-columns:50px 56px minmax(0,1fr) 14px;gap:9px}.date__day span{font-size:.75rem}.date__text small{font-size:.78rem}.date__text strong{font-size:.95rem}}
 </style>
