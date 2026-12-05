@@ -54,7 +54,7 @@ const visibleLinks = computed(() => navLinks.filter(link => !studioVisibility.va
         </NuxtLink>
       </nav>
 
-      <NuxtLink v-if="!studioVisibility?.hiddenPages?.includes('/reserver')" to="/reserver" class="btn header__cta" :class="{ 'is-active': isActive('/reserver') }" :aria-current="isActive('/reserver') ? 'page' : undefined">Contacter</NuxtLink>
+      <NuxtLink v-if="!studioVisibility?.hiddenPages?.includes('/reserver')" to="/reserver" class="btn header__cta" :class="{ 'is-active': isActive('/reserver') }" :aria-current="isActive('/reserver') ? 'page' : undefined"><span class="header__cta-label">Contacter</span></NuxtLink>
 
       <button
         class="burger"
@@ -311,4 +311,5 @@ const visibleLinks = computed(() => navLinks.filter(link => !studioVisibility.va
 @media(max-width:1080px){.menu{gap:16px;padding-top:18px;padding-bottom:max(20px,env(safe-area-inset-bottom))}.menu__link{font-size:clamp(1.05rem,3.7vw,1.35rem);line-height:1.25;min-height:44px;padding:10px 12px;display:flex;align-items:center;box-sizing:border-box}.menu__cta{min-height:44px;padding:9px 14px;font-size:.65rem;letter-spacing:.1em}.header__cta{min-height:44px;padding:8px 12px;font-size:.65rem;letter-spacing:.1em}.header.is-open .header__cta{display:none}}
 /* Bouton d’en-tête : compact sur smartphone, sans changer la taille tactile. */
 @media(max-width:760px){.header .header__inner .header__cta{font-size:10px!important;letter-spacing:.08em!important;padding:0 10px!important;min-width:0!important;width:auto!important;flex:0 0 auto!important;height:44px!important;min-height:44px!important;line-height:1!important;box-sizing:border-box!important}.header .header__inner{gap:10px}.header.is-open .header__inner .header__cta{display:none!important}}
+@media(max-width:760px){.header .header__inner a.header__cta{border:0!important;background:transparent!important;padding:0!important;width:auto!important;min-width:0!important;max-width:105px!important;min-height:44px!important;height:44px!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;color:var(--cream)!important}.header__cta-label{display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--gold);padding:6px 9px;font-size:10px;line-height:1;letter-spacing:.06em;white-space:nowrap;min-height:28px}.header__cta.is-active .header__cta-label{color:#111;background:#dbb87e}.header.is-open .header__inner a.header__cta{display:none!important}}
 </style>
