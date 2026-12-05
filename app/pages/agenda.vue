@@ -80,12 +80,12 @@ async function nativeShare(e:AgendaEvent) {
   try { if(navigator.share) await navigator.share(data); else await copyShare(e) } catch(err) { if((err as Error).name!=='AbortError') shareFeedback.value='Partage indisponible. Utilisez les autres options.' }
 }
 onMounted(()=>{const e=upcoming.value.find(e=>e.id===route.query.event && e.visibility==='public'); if(e) void openEvent(e)})
-const references: {name:string;logo?:string;dark?:boolean;keyWhite?:boolean}[] = [
+const references: {name:string;logo?:string;dark?:boolean;keyWhite?:boolean;whiteDark?:boolean}[] = [
   {
     "name": "B4 Sauna Club", "logo": "https://static.wixstatic.com/media/12abf6_4d0eeb652e654eeb8cc80356e87b9a9d~mv2.png"
   },
   {
-    "name": "Dockside", "logo": "/images/dockside.svg"
+    "name": "Dockside", "logo": "https://www.dock-side.fr/images/2025/07/16/logo-rs-blanc.png"
   },
   {
     "name": "Les Nantais", "logo": "/images/nantais.svg"
@@ -98,13 +98,13 @@ const references: {name:string;logo?:string;dark?:boolean;keyWhite?:boolean}[] =
     "logo": "https://images.xceed.me/clubs/logos/praja-gallipoli-club-gallipoli-xceed-logo-a4e9.jpg?ar=1%3A1&fm=auto&h=1920&q=90&w=1920"
   },
   {
-    "name": "Pura Vita Beach Resort · Pachino", "logo": "/images/puravita.svg"
+    "name": "Pura Vita Beach Resort · Pachino", "logo": "https://puravitabeachresort.com/media/2023/05/new_white.svg"
   },
   {
-    "name": "L’Éros · Cap d’Agde", "logo": "/images/eros.svg"
+    "name": "L’Éros · Cap d’Agde", "logo": "/images/eros.svg", "whiteDark": true
   },
   {
-    "name": "La Fraterne", "logo": "https://www.lafraterne.fr/wp-content/uploads/Fraterne-neg1-300x110.png"
+    "name": "La Fraterne", "logo": "https://www.lafraterne.fr/wp-content/uploads/Fraterne-neg1-300x110.png", "whiteDark": true
   },
   {
     "name": "Le Graslin de Folie",
@@ -112,7 +112,7 @@ const references: {name:string;logo?:string;dark?:boolean;keyWhite?:boolean}[] =
     "dark": true
   },
   {
-    "name": "Atlantic Beach · La Baule", "logo": "/images/atlantic.svg"
+    "name": "Atlantic Beach · La Baule", "logo": "https://static.wixstatic.com/media/def432_ce749f6bc8f9429cac2419e087c1b55b~mv2.png"
   },
   {
     "name": "Le Corneille", "logo": "/images/corneille.svg"
@@ -130,18 +130,19 @@ const references: {name:string;logo?:string;dark?:boolean;keyWhite?:boolean}[] =
   {
     "name": "La Ribouldingue", "logo": "/images/ribouldingue.svg"
   },
-  {
-    "name": "Amaya"
-  },
+  {"name":"Restaurant Lucciola · Nantes"},
+  {"name":"Giorgio · Sainte-Luce-sur-Loire"},
+  {"name":"O’Bock · Sainte-Luce-sur-Loire"},
+  {"name":"Bateaux Nantais · Nantes","logo":"https://bateaux-nantais.fr/assets/front/images/logo-bateaux-nantais-carre.png"},
   {
     "name": "Hyundai Saint-Nazaire",
     "logo": "https://www.citypng.com/public/uploads/preview/hyundai-black-logo-icon-sign-png-701751694968760rq3ffabuwp.png"
   },
   {
-    "name": "Pride de Nantes · Char B4 Sauna Club", "logo": "https://media-infonantes.nantesmetropole.fr/banque/public/images/asso/4443.png", "keyWhite": true
+    "name": "Pride de Nantes · Char B4 Sauna Club", "logo": "https://media-infonantes.nantesmetropole.fr/banque/public/images/asso/4443.png", "keyWhite": true, "whiteDark": true
   },
   {
-    "name": "Lido San Lorenzo · Noto", "logo": "/images/sanlorenzo.svg"
+    "name": "Lido San Lorenzo · Noto", "logo": "https://www.lidosanlorenzo.it/wp-content/uploads/2025/04/logo@white.png"
   },
   {
     "name": "Les Krapados", "logo": "/images/krapados.svg"
@@ -150,7 +151,7 @@ const references: {name:string;logo?:string;dark?:boolean;keyWhite?:boolean}[] =
 const failedLogos = ref<Record<string, boolean>>({})
 const referencesPaused = ref(false)
 const thumbErrors = ref<Record<string,boolean>>({})
-const venuePlaces: Record<string,string> = {'Dockside':'Saint-Herblain','B4 Sauna Club':'Sainte-Luce-sur-Loire','Les Nantais':'Saint-Herblain','La Fraterne':'Couëron','Le Graslin de Folie':'Nantes','Le Corneille':'Nantes','Máximo Club':'Nantes','La Ribouldingue':'Nantes','Ruin Bar':'Nantes','Amaya':'Nantes','Les Krapados':'Saint-Lyphard','Hyundai Saint-Nazaire':'Saint-Nazaire'}
+const venuePlaces: Record<string,string> = {'Dockside':'Saint-Herblain','B4 Sauna Club':'Sainte-Luce-sur-Loire','Les Nantais':'Saint-Herblain','La Fraterne':'Couëron','Le Graslin de Folie':'Nantes','Le Corneille':'Nantes','Máximo Club':'Nantes','La Ribouldingue':'Nantes','Ruin Bar':'Nantes','Les Krapados':'Saint-Lyphard','Hyundai Saint-Nazaire':'Saint-Nazaire'}
 const venueLabel = (name:string) => name.includes(' · ') ? name.replace(' · ',' - ') : name==='Hyundai Saint-Nazaire' ? 'Hyundai - Saint-Nazaire' : venuePlaces[name] ? name+' - '+venuePlaces[name] : name
 const venueCountry = (name:string) => /Praja/i.test(name) ? 'Les Pouilles - Italie' : /Pura Vita|San Lorenzo/i.test(name) ? 'Sicile - Italie' : 'France'
 const referenceRows = computed(()=>[references.filter((_,i)=>i%2===0),references.filter((_,i)=>i%2===1)])
@@ -209,11 +210,11 @@ const privateType = (e:AgendaEvent) => /mariage/i.test(e.title) ? 'Mariage' : /a
         <span class="eyebrow">Références</span>
         <h2 id="venue-references-title" class="display title-lg">Ils lui ont fait confiance.</h2>
         <p>Une sélection de lieux où Nino a partagé sa passion pour la musique.</p>
-        <svg aria-hidden="true" width="0" height="0" style="position:absolute"><defs><filter id="venue-white-key" color-interpolation-filters="sRGB"><feColorMatrix in="SourceGraphic" type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  -3 -3 -3 1 8.7" result="keyed"/><feComposite in="keyed" in2="SourceAlpha" operator="in"/></filter></defs></svg>
+        <svg aria-hidden="true" width="0" height="0" style="position:absolute"><defs><filter id="venue-white-key" color-interpolation-filters="sRGB"><feColorMatrix in="SourceGraphic" type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  -3 -3 -3 1 8.7" result="keyed"/><feComposite in="keyed" in2="SourceAlpha" operator="in"/></filter><filter id="venue-light-dark" color-interpolation-filters="sRGB"><feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -2 -2 -2 0 1.2" result="dark"/><feComposite in="dark" in2="SourceAlpha" operator="in" result="mask"/><feFlood flood-color="white" result="white"/><feComposite in="white" in2="mask" operator="in" result="whiteText"/><feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="whiteText"/></feMerge></filter></defs></svg>
         <div v-for="(row, index) in referenceRows" :key="index" class="venue-window" :class="{ 'is-paused': referencesPaused, 'venue-window--reverse': index===1 }">
           <div class="venue-track">
             <ul v-for="group in 2" :key="group" class="venue-group" :aria-hidden="group === 2 ? 'true' : undefined">
-              <li v-for="venue in row" :key="venue.name"><img v-if="venue.logo && !failedLogos[venue.name]" :class="{ 'logo-key-white': venue.keyWhite }" :src="venue.logo" :alt="venue.name" decoding="async" referrerpolicy="no-referrer" @error="failedLogos[venue.name] = true"/><span class="venue-label">{{ venueLabel(venue.name) }}</span><small class="venue-country">{{ venueCountry(venue.name) }}</small></li>
+              <li v-for="venue in row" :key="venue.name"><img v-if="venue.logo && !failedLogos[venue.name]" :class="{ 'logo-key-white': venue.keyWhite, 'logo-light-dark': venue.whiteDark }" :src="venue.logo" :alt="venue.name" decoding="async" referrerpolicy="no-referrer" @error="failedLogos[venue.name] = true"/><span class="venue-label">{{ venueLabel(venue.name) }}</span><small class="venue-country">{{ venueCountry(venue.name) }}</small></li>
             </ul>
           </div>
         </div>
@@ -255,4 +256,5 @@ const privateType = (e:AgendaEvent) => /mariage/i.test(e.title) ? 'Mariage' : /a
 .venue-group li img{background:transparent!important;filter:none!important;padding:0;border-radius:0;width:145px;height:78px;object-fit:contain;drop-shadow:none}.venue-group li img.logo-key-white{filter:url(#venue-white-key)!important}.venue-group li{min-width:140px}.venue-group li span{font-size:.85rem;white-space:normal;max-width:180px;text-align:center}.venue-references p{margin-bottom:22px}.venue-window{padding-block:24px}
 .date{color:var(--gold);border-bottom-color:var(--line);min-height:82px}.date__day strong,.date__text strong,.date>svg{color:var(--gold)}.date__day span,.date__text small{color:var(--muted)}.date__thumb{background:#151515;width:100%;border-radius:0}.date__thumb img{display:block;width:100%;height:100%;object-fit:cover;filter:grayscale(1)}.date__text{min-width:0;gap:4px}.date__text small{line-height:1.45}.date:has(.date__thumb){grid-template-columns:60px 76px minmax(0,1fr) 18px}.venue-window--reverse{border-top:0}.venue-window--reverse .venue-track{animation-direction:reverse;animation-delay:-19s}.venue-window .venue-track{animation-duration:52s}@media(max-width:420px){.date:has(.date__thumb){grid-template-columns:50px 56px minmax(0,1fr) 14px;gap:9px}.date__day span{font-size:.75rem}.date__text small{font-size:.78rem}.date__text strong{font-size:.95rem}}
 .venue-group li{gap:6px;min-height:112px;min-width:150px;max-width:220px}.venue-group li img{height:64px;width:124px}.venue-group li .venue-label{font-size:.85rem;line-height:1.25;max-width:220px}.venue-country{font-size:.72rem;color:var(--muted);letter-spacing:.03em}.venue-window{padding-block:16px}.venue-group{gap:clamp(28px,4vw,70px);padding-right:clamp(28px,4vw,70px)}
+.venue-group li img.logo-light-dark{filter:url(#venue-light-dark)!important}.venue-group li img.logo-key-white.logo-light-dark{filter:url(#venue-white-key) url(#venue-light-dark)!important}
 </style>
