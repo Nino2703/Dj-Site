@@ -21,7 +21,9 @@ const notice = ref('')
 const safeDate = (date: string, options: Intl.DateTimeFormatOptions) => new Intl.DateTimeFormat('fr-FR', { timeZone:'Europe/Paris', ...options }).format(new Date(date))
 const compact = (date:string) => new Date(date).toISOString().replace(/[-:]/g,'').replace(/\.\d{3}Z$/, 'Z')
 const location = (e:AgendaEvent) => [e.venue,e.address,e.city].filter(Boolean).join(', ')
-const shareText = (e:AgendaEvent) => [e.title+' — NINO ARANGIO',safeDate(e.start,{dateStyle:'full'}),safeDate(e.start,{timeStyle:'short'})+' – '+safeDate(e.end,{timeStyle:'short'})+(e.start.slice(0,10)!==e.end.slice(0,10)?' (le lendemain)':''),location(e),e.description||'DJ set — NINO ARANGIO'].join('\n')
+const hasUnconfirmedHours = (e:AgendaEvent) => /Horaire (de fin )?à confirmer\./.test(e.description || '')
+const timeLabel = (e:AgendaEvent) => (e.description || '').includes('Horaire à confirmer.') ? 'Horaire à confirmer' : (e.description || '').includes('Horaire de fin à confirmer.') ? 'À partir de '+safeDate(e.start,{timeStyle:'short'}) : safeDate(e.start,{timeStyle:'short'})+' – '+safeDate(e.end,{timeStyle:'short'})+(e.start.slice(0,10)!==e.end.slice(0,10)?' (le lendemain)':'')
+const shareText = (e:AgendaEvent) => [e.title+' — NINO ARANGIO',safeDate(e.start,{dateStyle:'full'}),timeLabel(e),location(e),e.description||'DJ set — NINO ARANGIO'].join('\n')
 useSeoMeta({
   ogTitle: () => sharedEvent.value ? sharedEvent.value.title+' | NINO ARANGIO' : 'Agenda | NINO ARANGIO',
   ogDescription: () => sharedEvent.value ? shareText(sharedEvent.value).replace(/\n/g,' · ') : 'Retrouvez les prochaines dates de NINO ARANGIO.',
@@ -98,14 +100,14 @@ const referencesPaused = ref(false)
             <h2 class="display title-md">{{ selected.visibility==='private'?'Événement privé':selected.title }}</h2>
             <p class="info"><CalendarDays :size="18"/> {{ safeDate(selected.start,{dateStyle:'full'}) }}</p>
             <template v-if="selected.visibility==='public'">
-              <p class="info"><Clock :size="18"/> {{ safeDate(selected.start,{timeStyle:'short'}) }} – {{ safeDate(selected.end,{timeStyle:'short'}) }} <small v-if="selected.start.slice(0,10)!==selected.end.slice(0,10)">(le lendemain)</small></p>
+              <p class="info"><Clock :size="18"/> {{ timeLabel(selected) }}</p>
               <p class="info"><MapPin :size="18"/> {{ location(selected) }}</p>
               <p v-if="selected.description">{{ selected.description }}</p>
               <h3><Navigation :size="18"/> Y aller</h3>
               <small v-if="!selected.address && !selected.venue">Itinéraire vers la commune uniquement : adresse exacte à confirmer.</small>
               <div class="actions"><a :href="maps(selected)" target="_blank" rel="noopener noreferrer">Google Maps</a><a :href="apple(selected)" target="_blank" rel="noopener noreferrer">Apple Plans</a><a :href="waze(selected)" target="_blank" rel="noopener noreferrer">Waze</a></div>
-              <h3><CalendarDays :size="18"/> Ajouter à mon agenda</h3>
-              <div class="actions"><a :href="googleCalendar(selected)" target="_blank" rel="noopener noreferrer">Google Calendar</a><button type="button" @click="downloadCalendar(selected)">Apple Calendar (.ics)</button></div>
+              <h3 v-if="!hasUnconfirmedHours(selected)"><CalendarDays :size="18"/> Ajouter à mon agenda</h3>
+              <div v-if="!hasUnconfirmedHours(selected)" class="actions"><a :href="googleCalendar(selected)" target="_blank" rel="noopener noreferrer">Google Calendar</a><button type="button" @click="downloadCalendar(selected)">Apple Calendar (.ics)</button></div>
               <button ref="shareTrigger" type="button" class="btn share" @click="share(selected)"><Share2 :size="18"/> Partager l’événement</button>
               <p role="status">{{ notice }}</p>
             </template>
@@ -137,7 +139,7 @@ const referencesPaused = ref(false)
         <h2 id="share-heading" class="display title-md">Partager l’événement</h2>
         <article class="share-preview">
           <div class="share-image"><img :src="eventImage(shareItem)" alt="Photographie illustrative de l’événement" width="1200" height="630" loading="lazy" decoding="async"/></div>
-          <div class="share-summary"><strong>{{ shareItem.title }}</strong><small>{{ safeDate(shareItem.start,{dateStyle:'long'}) }} · {{ safeDate(shareItem.start,{timeStyle:'short'}) }} – {{ safeDate(shareItem.end,{timeStyle:'short'}) }}</small><small>{{ location(shareItem) }}</small><p>{{ shareItem.description }}</p><small>NINO ARANGIO</small></div>
+          <div class="share-summary"><strong>{{ shareItem.title }}</strong><small>{{ safeDate(shareItem.start,{dateStyle:'long'}) }} · {{ timeLabel(shareItem) }}</small><small>{{ location(shareItem) }}</small><p>{{ shareItem.description }}</p><small>NINO ARANGIO</small></div>
         </article>
         <div class="share-options">
           <button type="button" @click="nativeShare(shareItem)"><Share2 :size="19"/>Partager</button>
