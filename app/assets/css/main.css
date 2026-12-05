@@ -431,3 +431,12 @@ html.ed-pending #contenu { opacity: 0; animation: ed-reveal 0s linear 1.2s forwa
 .header .header__cta:hover, .header .header__cta:focus-visible, .header .header__cta.is-active,
 .header .menu__cta:hover, .header .menu__cta:focus-visible, .header .menu__cta.is-active { background-color: #dbb87e; color: #111110; }
 .header .menu__link { padding-inline: 12px; text-transform: uppercase; transition: background-color .25s, color .25s; }
+
+/* Hiérarchie éditoriale compacte sur smartphone, sans toucher aux textes. */
+@media(max-width:760px){
+  .section h2.display,.section .title-lg,.section .title-md{font-size:clamp(1.25rem,4.6vw,1.6rem)!important;line-height:1.25!important}
+  .experience__head>.eyebrow,.mixes__head>.eyebrow,.faq__head>.eyebrow,.cta__content>.eyebrow,.journal-label{font-size:clamp(1.3rem,4.8vw,1.65rem)!important;line-height:1.2!important}
+  .experience__head>.title-lg,.mixes__head>.title-lg,.faq__head>.title-lg,.cta__content>.title-lg{font-size:1.12rem!important;line-height:1.3!important}
+  .page-hero h1,.journal-hero h1{font-size:clamp(1.8rem,6.6vw,2.6rem)!important;line-height:1.15!important}
+  .section .lead{font-size:1rem;line-height:1.6}
+}
