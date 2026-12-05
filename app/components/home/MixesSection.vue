@@ -8,6 +8,9 @@ const platforms = [
   { name: 'Spotify', url: site.spotify, icon: AudioLines },
   { name: 'SoundCloud', url: site.soundcloud, icon: Cloud }
 ]
+const route = useRoute()
+const isPreview = computed(() => route.path === '/')
+const visibleMixes = computed(() => isPreview.value ? mixes.slice(0,2) : mixes)
 const audio = ref<HTMLAudioElement | null>(null)
 const selected = ref(-1)
 const playing = ref(false)
@@ -113,9 +116,9 @@ onBeforeUnmount(() => { ++requestId; audio.value?.pause(); stopSpectrum(); void 
     <div class="mixes__inner container">
       <header class="mixes__head">
         <span class="eyebrow">Discographie</span>
-        <h2 id="mixes-title" class="display title-lg">Productions &amp; DJ sets</h2>
-        <p class="lead desktop-intro">Découvrez les productions de Nino Arangio : des créations nourries par ses influences house, afro et électro. Écoutez ses morceaux et explorez son univers artistique.</p>
-        <p class="mobile-intro">Explorez mon univers musical.</p>
+        <h2 id="mixes-title" class="display title-lg">{{ isPreview ? 'À écouter' : 'Discographie' }}</h2>
+        <p class="lead desktop-intro">{{ isPreview ? 'Deux titres à découvrir avant de retrouver toutes ses productions.' : 'Retrouvez les productions originales de Nino Arangio et écoutez les titres de son catalogue.' }}</p>
+        <p class="mobile-intro">{{ isPreview ? 'Deux titres à découvrir.' : 'Retrouvez toutes ses productions.' }}</p>
         <div class="platforms">
           <span class="eyebrow platforms__label">Écouter sur</span>
           <div class="platforms__links">
@@ -128,7 +131,7 @@ onBeforeUnmount(() => { ++requestId; audio.value?.pause(); stopSpectrum(); void 
       </header>
       <div class="mixes__list">
         <audio ref="audio" preload="none" @playing="playing = true" @waiting="playing = false" @pause="playing = false" @ended="playing = false" @timeupdate="sync" @loadedmetadata="sync" @durationchange="sync" />
-        <article v-for="(mix, i) in mixes" :key="mix.src" class="track" :class="{ 'track--active': selected === i }">
+        <article v-for="(mix, i) in visibleMixes" :key="mix.src" class="track" :class="{ 'track--active': selected === i }">
           <button class="track__play" type="button" :aria-label="(selected === i && playing ? 'Mettre en pause ' : 'Écouter ') + mix.title" @click="toggle(i)">
             <Pause v-if="selected === i && playing" :size="19" aria-hidden="true" />
             <Play v-else :size="19" aria-hidden="true" />
@@ -149,7 +152,7 @@ onBeforeUnmount(() => { ++requestId; audio.value?.pause(); stopSpectrum(); void 
             </div>
           </div>
         </article>
-        <p v-if="error" role="alert" class="track__error">{{ error }}</p>
+        <NuxtLink v-if="isPreview" to="/mixes" class="btn mixes__more">Découvrir la discographie <UiArrowIcon/></NuxtLink><p v-if="error" role="alert" class="track__error">{{ error }}</p>
       </div>
     </div>
   </section>
@@ -211,4 +214,5 @@ onBeforeUnmount(() => { ++requestId; audio.value?.pause(); stopSpectrum(); void 
   .track__progress { gap:6px; }
   .track__player { padding:0; }
 }
+.mixes__more{margin-top:18px;justify-self:start;white-space:normal;text-align:center}
 </style>
