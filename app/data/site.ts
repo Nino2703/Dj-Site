@@ -30,6 +30,7 @@ export const site = {
 const u = (id: string) => `https://images.unsplash.com/${id}`
 
 export const photos = {
+  contact: { src: '/images/contact-hero-v2.jpg', alt: 'Préparation de la régie DJ dans un lieu événementiel' },
   hero: { src: u('photo-1470225620780-dba8ba36b745'), alt: 'DJ aux platines dans la lumière d’une soirée' },
   portrait: { src: '/images/86b8e32a-f1f7-4f79-870a-205a33049219.png', alt: 'Portrait de NINO ARANGIO' },
   stage: { src: u('photo-1581417478175-a9ef18f210c2'), alt: 'Scène illuminée pendant une soirée' },
@@ -114,24 +115,56 @@ export const mixes = [
 
 export const faq = [
   {
-    q: 'Nino peut-il fournir la sonorisation et les éclairages ?',
-    a: 'Oui, Nino dispose de son propre matériel. Précisez vos besoins dans le formulaire pour définir une installation adaptée.'
+    "q": "Pour quels types d’événements peut-on faire appel à Nino ?",
+    "a": "Nino intervient dans les bars, restaurants, discothèques, beach clubs, ainsi que pour les événements d’entreprise, inaugurations, cocktails, mariages, anniversaires et réceptions privées."
   },
   {
-    q: 'Dans quelles régions Nino se déplace-t-il ?',
-    a: 'Basé près de Nantes, Nino intervient en Loire-Atlantique et sur le littoral atlantique, et se déplace partout en France et en Europe selon le projet.'
+    "q": "Dans quelles régions Nino se déplace-t-il ?",
+    "a": "Basé près de Nantes, Nino intervient régulièrement en Loire-Atlantique et sur le littoral atlantique. Il se déplace également en France et en Europe selon le projet."
   },
   {
-    q: 'Combien de temps à l’avance faut-il réserver ?',
-    a: 'Le plus tôt possible pour les week-ends et la saison d’été. Pour une date proche, contactez Nino afin de vérifier ses disponibilités.'
+    "q": "Quels styles de musique propose-t-il ?",
+    "a": "Sa culture musicale lui permet de proposer des sets généralistes, lounge, house, afro, latino ou électroniques, selon le public et l’ambiance recherchée. Ses affinités artistiques et ses productions s’orientent notamment vers la house, l’afro et l’électro."
   },
   {
-    q: 'Peut-on choisir les musiques ?',
-    a: 'Oui. Indiquez vos morceaux incontournables, vos préférences et les titres à éviter lors du premier échange.'
+    "q": "Peut-on choisir une ambiance ou des morceaux en particulier ?",
+    "a": "Oui. Vous pouvez partager vos styles préférés, les morceaux incontournables et ceux à éviter. Nino prépare sa sélection et l’adapte en direct aux réactions du public."
   },
   {
-    q: 'Quand la date est-elle confirmée ?',
-    a: 'La date est bloquée à la signature du devis et au versement de l’acompte.'
+    "q": "Nino peut-il intervenir régulièrement dans un établissement ?",
+    "a": "Oui, pour une programmation récurrente ou ponctuelle. Les horaires, l’identité musicale du lieu et les attentes de sa clientèle sont définis ensemble."
+  },
+  {
+    "q": "Combien de temps dure une prestation DJ ?",
+    "a": "La durée se définit selon votre événement, du cocktail à la fin de soirée ou pour un créneau précis. Les horaires sont précisés dans le devis."
+  },
+  {
+    "q": "Nino fournit-il la sonorisation et les éclairages ?",
+    "a": "Oui, il dispose de son propre matériel. Il peut prévoir une installation adaptée ou utiliser l’équipement déjà présent sur place, après vérification de sa compatibilité."
+  },
+  {
+    "q": "Peut-il nous aider à trouver un lieu ou d’autres prestataires ?",
+    "a": "Grâce à son réseau dans le milieu événementiel, Nino peut vous orienter vers des lieux et des prestataires adaptés à votre projet."
+  },
+  {
+    "q": "Quel est le tarif d’une prestation DJ ?",
+    "a": "Le tarif dépend notamment de la durée, du lieu, des déplacements et du matériel nécessaire. Une proposition personnalisée est établie après un premier échange."
+  },
+  {
+    "q": "Combien de temps à l’avance faut-il réserver ?",
+    "a": "Il est préférable d’anticiper, notamment pour les mariages, les week-ends et la saison estivale. Pour une date proche, contactez Nino afin de vérifier ses disponibilités."
+  },
+  {
+    "q": "Comment obtenir un devis et réserver une date ?",
+    "a": "Présentez votre projet via le formulaire de contact. Nino échange avec vous pour définir la prestation, puis vous adresse un devis. La date est confirmée à la signature du devis et au versement de l’acompte."
+  },
+  {
+    "q": "Que se passe-t-il après la réservation ?",
+    "a": "Les horaires, les temps forts, les choix musicaux et les détails techniques sont affinés ensemble. Une visite du lieu peut être prévue si nécessaire."
+  },
+  {
+    "q": "Que se passe-t-il si mon événement est reporté ou annulé ?",
+    "a": "Contactez Nino dès que possible afin d’étudier les solutions envisageables. Les modalités applicables sont celles prévues dans les documents de réservation."
   }
 ]
 
@@ -146,3 +179,4 @@ export const eventTypes = [
   'Mariage',
   'Autre'
 ]
+
