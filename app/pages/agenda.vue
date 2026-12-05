@@ -257,5 +257,15 @@ const privateType = (e:AgendaEvent) => /mariage/i.test(e.title) ? 'Mariage' : /a
 .venue-group li{gap:6px;min-height:112px;min-width:150px;max-width:220px}.venue-group li img{height:64px;width:124px}.venue-group li .venue-label{font-size:.85rem;line-height:1.25;max-width:220px}.venue-country{font-size:.72rem;color:var(--muted);letter-spacing:.03em}.venue-window{padding-block:16px}.venue-group{gap:clamp(28px,4vw,70px);padding-right:clamp(28px,4vw,70px)}
 .venue-group li img.logo-light-dark{filter:url(#venue-light-dark)!important}.venue-group li img.logo-key-white.logo-light-dark{filter:url(#venue-nosig)!important}
 .venue-group li img{width:150px;height:88px;image-rendering:auto}.venue-group li img[alt="Les Krapados"]{height:102px;width:102px}.venue-group li img[alt="Máximo Club"]{width:200px;height:96px;filter:none!important}.venue-group li img[alt="Le Bagadou"]{width:200px;height:96px}.venue-group li img[alt="Atlantic Beach · La Baule"]{width:100px;height:96px}.venue-group li img[alt="Hyundai Saint-Nazaire"]{width:172px;height:76px}.venue-group li img[alt="Pride de Nantes · Char B4 Sauna Club"]{width:170px;height:88px}.venue-group li{min-height:136px}
+/* Références : format plus compact sur téléphone */
+@media(max-width: 600px){
+.venue-group li{min-height:100px;min-width:115px;max-width:175px;gap:5px}
+.venue-group li img,.venue-group li img[alt]{width:112px;height:64px}
+.venue-group li img[alt="Máximo Club"],.venue-group li img[alt="Le Bagadou"]{width:142px;height:65px}
+.venue-group li img[alt="Les Krapados"],.venue-group li img[alt="Atlantic Beach · La Baule"]{width:70px;height:70px}
+.venue-group li img[alt="Hyundai Saint-Nazaire"],.venue-group li img[alt="Pride de Nantes · Char B4 Sauna Club"]{width:125px;height:64px}
+.venue-window{padding-block:12px}
+}
 </style>
+
 
