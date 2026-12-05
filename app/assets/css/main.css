@@ -440,3 +440,12 @@ html.ed-pending #contenu { opacity: 0; animation: ed-reveal 0s linear 1.2s forwa
   .page-hero h1,.journal-hero h1{font-size:clamp(1.8rem,6.6vw,2.6rem)!important;line-height:1.15!important}
   .section .lead{font-size:1rem;line-height:1.6}
 }
+
+/* Référence typographique : signature et description de la bannière d’accueil. */
+:root{--editorial-title:clamp(1.05rem,1.55vw,1.5rem);--editorial-copy:clamp(.95rem,1.2vw,1.08rem);--editorial-leading:1.75}
+@media(max-width:1024px){:root{--editorial-copy:.98rem}}
+@media(max-width:720px){:root{--editorial-copy:.9rem;--editorial-leading:1.5}}
+#contenu :is(.section,.cta) :is(h2,h3.display,.title-lg,.title-md),#contenu :is(.experience__head,.mixes__head,.faq__head,.cta__content,.about__text)>.eyebrow,#contenu .journal-label,#contenu .experience__tagline{font-size:var(--editorial-title)!important;line-height:1.45!important}
+#contenu :is(.section,.cta) p:not(.eyebrow):not(.experience__tagline),#contenu :is(.page-hero,.journal-hero) .lead{font-size:var(--editorial-copy)!important;line-height:var(--editorial-leading)!important}
+#contenu :is(.experience__head,.mixes__head,.faq__head,.cta__content)>.title-lg{font-size:var(--editorial-copy)!important;line-height:1.5!important}
+#contenu :is(.page-hero,.journal-hero) h1{font-size:clamp(1.65rem,3vw,2.5rem)!important;line-height:1.2!important}
