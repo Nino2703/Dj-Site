@@ -132,6 +132,7 @@ const references: {name:string;logo?:string;dark?:boolean}[] = [
 ]
 const failedLogos = ref<Record<string, boolean>>({})
 const referencesPaused = ref(false)
+const privateType = (e:AgendaEvent) => /mariage/i.test(e.title) ? 'Mariage' : /anniversaire/i.test(e.title) ? 'Anniversaire' : /entreprise|professionnel/i.test(e.title) ? 'Événement d’entreprise' : 'Réception privée'
 </script>
 <template>
   <div>
@@ -145,8 +146,8 @@ const referencesPaused = ref(false)
           <div v-else class="dates">
             <button v-for="e in upcoming" :key="e.id" type="button" class="date" :aria-pressed="selected?.id===e.id" @click="openEvent(e,$event)">
               <span class="date__day"><strong>{{ safeDate(e.start,{day:'numeric'}) }}</strong><span>{{ safeDate(e.start,{month:'short',year:'numeric'}) }}</span></span>
-              <span v-if="e.image && e.visibility==='public'" class="date__thumb"><UiPhoto :src="e.image" alt="" :widths="[160,320]" sizes="76px" /></span>
-              <span class="date__text"><strong>{{ e.visibility==='private'?'Événement privé':e.title }}</strong><small>{{ e.city }} · {{ e.preview?'Accès à confirmer':e.visibility==='public'?'Public':'Privé' }}</small></span><ChevronRight :size="20" aria-hidden="true"/>
+              <span v-if="e.image" class="date__thumb"><UiPhoto :src="e.image" alt="" :widths="[160,320]" sizes="76px" /></span>
+              <span class="date__text"><strong>{{ e.visibility==='private'?'PRIVATE':e.title }}</strong><small v-if="e.visibility==='private'">{{ privateType(e) }}</small><small v-else>{{ [e.venue && !e.title.includes(e.venue) ? e.venue : '', e.city, timeLabel(e), e.preview ? 'Accès à confirmer' : 'Public'].filter(Boolean).join(' · ') }}</small></span><ChevronRight :size="20" aria-hidden="true"/>
             </button>
           </div>
         </div>
@@ -175,7 +176,7 @@ const referencesPaused = ref(false)
               <button ref="shareTrigger" type="button" class="btn share" @click="share(selected)"><Share2 :size="18"/> Partager l’événement</button>
               <p role="status">{{ notice }}</p>
             </template>
-            <p v-else>Cette prestation est réservée aux invités. Les informations privées ne sont pas diffusées.</p>
+            <template v-else><p>{{ privateType(selected) }}</p><p>Cette prestation est réservée aux invités. Les informations privées ne sont pas diffusées.</p></template>
           </template>
           
         </div>
