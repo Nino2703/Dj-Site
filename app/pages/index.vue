@@ -2,9 +2,9 @@
 import { site } from '~/data/site'
 
 useSeoMeta({
-  title: 'DJ & producteur en France et en Sicile',
+  title: 'DJ & producteur à Nantes, en France et en Europe',
   description: site.description,
-  ogTitle: `${site.name} | DJ & producteur en France et en Sicile`,
+  ogTitle: `${site.name} | DJ & producteur à Nantes, en France et en Europe`,
   ogDescription: site.description
 })
 
