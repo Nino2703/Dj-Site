@@ -49,7 +49,7 @@ const copyFor = (category: string) => serviceCopy[category as keyof typeof servi
         </article>
       </div>
 
-      <div v-if="isPreview" class="experience__more"><NuxtLink to="/prestations" class="btn">Découvrir les prestations <UiArrowIcon/></NuxtLink></div><div v-if="showProcess && !isPreview" class="process">
+      <div v-if="isPreview" class="experience__more"><NuxtLink to="/prestations" class="btn">Découvrir les prestations <UiArrowIcon/></NuxtLink></div><div v-else class="experience__more"><NuxtLink to="/reserver#reservation" class="btn">Parlons de votre événement <UiArrowIcon/></NuxtLink></div><div v-if="showProcess && !isPreview" class="process">
         <div class="process__intro">
           <span v-reveal class="eyebrow">Votre expérience</span>
           <h3 v-reveal="100" class="display title-md">De notre premier échange<br>au dernier morceau</h3>
