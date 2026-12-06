@@ -190,16 +190,29 @@ export function sanitizeEdits(input: any) {
 }
 
 // ── Authentification simple par mot de passe ──
+// Jeton de session signé avec une date d'expiration vérifiée côté serveur.
+export const SESSION_MAX_AGE = 60 * 60 * 24 * 14 // 14 jours
+
+function sign(p: string, exp: number) {
+  return createHmac('sha256', p).update(`nino-editor-v2.${exp}`).digest('hex')
+}
+
 export function sessionToken() {
   const p = useRuntimeConfig().adminPassword as string
-  return p ? createHmac('sha256', p).update('nino-editor-v1').digest('hex') : ''
+  if (!p) return ''
+  const exp = Math.floor(Date.now() / 1000) + SESSION_MAX_AGE
+  return `${exp}.${sign(p, exp)}`
 }
 
 export function isAdmin(event: H3Event) {
-  const expected = sessionToken()
-  if (!expected) return import.meta.dev
+  const p = useRuntimeConfig().adminPassword as string
+  if (!p) return import.meta.dev
   const t = getCookie(event, 'nino_admin') || ''
-  return t.length === expected.length && timingSafeEqual(Buffer.from(t), Buffer.from(expected))
+  const [expRaw, sig = ''] = t.split('.')
+  const exp = Number(expRaw)
+  if (!Number.isInteger(exp) || exp < Math.floor(Date.now() / 1000)) return false
+  const expected = sign(p, exp)
+  return sig.length === expected.length && timingSafeEqual(Buffer.from(sig), Buffer.from(expected))
 }
 
 export function requireAdmin(event: H3Event) {

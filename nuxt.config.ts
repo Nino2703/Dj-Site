@@ -15,7 +15,9 @@ export default defineNuxtConfig({
   nitro: {
     externals: { inline: ['lucide-vue-next'] },
     // content/site-edits.json embarqué comme secours si GitHub est injoignable
-    serverAssets: [{ baseName: 'content', dir: fileURLToPath(new URL('./content', import.meta.url)) }]
+    serverAssets: [{ baseName: 'content', dir: fileURLToPath(new URL('./content', import.meta.url)) }],
+    // Fonctions serveur (formulaire, admin) exécutées en Europe (Paris) plutôt qu'aux États-Unis
+    vercel: { functions: { regions: ['cdg1'] } }
   },
 
   css: ['~/assets/css/main.css'],
@@ -35,7 +37,9 @@ export default defineNuxtConfig({
   sitemap: {
     autoLastmod: true,
     // Visibility is published at runtime; do not serve a stale sitemap.
-    cacheMaxAgeSeconds: 0
+    cacheMaxAgeSeconds: 0,
+    // /contact est une simple redirection vers /reserver ou /agenda
+    exclude: ['/contact', '/admin/**']
   },
 
   // On utilise notre propre image OG statique (public/og-image-v2.jpg).
@@ -65,6 +69,19 @@ export default defineNuxtConfig({
   },
 
   routeRules: {
+    // En-têtes de sécurité appliqués à tout le site.
+    // La politique CSP complète est d'abord en mode « Report-Only » (observation, rien n'est bloqué) ;
+    // seules les règles sans risque d'affichage sont appliquées (cadres, base, objets, formulaires).
+    '/**': {
+      headers: {
+        'X-Content-Type-Options': 'nosniff',
+        'X-Frame-Options': 'SAMEORIGIN',
+        'Referrer-Policy': 'strict-origin-when-cross-origin',
+        'Permissions-Policy': 'camera=(), microphone=(), geolocation=(), payment=(), usb=()',
+        'Content-Security-Policy': "frame-ancestors 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; upgrade-insecure-requests",
+        'Content-Security-Policy-Report-Only': "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; media-src 'self' blob:; connect-src 'self'; frame-src 'self'; frame-ancestors 'self'; base-uri 'self'; object-src 'none'; form-action 'self'"
+      }
+    },
     '/images/**': { headers: { 'cache-control': 'public, max-age=604800, stale-while-revalidate=86400' } },
     '/audio/**': { headers: { 'cache-control': 'public, max-age=604800' } },
     '/admin/**': { robots: false }

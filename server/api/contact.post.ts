@@ -27,20 +27,24 @@ const escapeHtml = (value: unknown) =>
     .replace(/'/g, '&#39;')
 
 const clean = (value: unknown, max = 200) => String(value ?? '').trim().slice(0, max)
+// Champs sur une ligne (utilisés dans l'objet de l'e-mail) : retours à la ligne supprimés
+const line = (value: unknown, max = 200) => clean(value, max).replace(/[\r\n\t]+/g, ' ')
 
 export default defineEventHandler(async (event) => {
+  // Anti-abus : 5 envois par tranche de 10 minutes et par adresse IP
+  rateLimit(event, 'contact', 5, 10 * 60 * 1000)
   const body = await readBody<ContactBody>(event)
 
   // Anti-spam : le champ caché doit rester vide.
   if (body?.website) return { ok: true }
 
   const data = {
-    name: clean(body?.name, 120),
-    email: clean(body?.email, 160),
-    phone: clean(body?.phone, 40),
-    eventType: clean(body?.eventType, 80),
-    date: clean(body?.date, 20),
-    place: clean(body?.place, 200),
+    name: line(body?.name, 120),
+    email: line(body?.email, 160),
+    phone: line(body?.phone, 40),
+    eventType: line(body?.eventType, 80),
+    date: line(body?.date, 20),
+    place: line(body?.place, 200),
     needs: [body?.soundLighting === true && "Sonorisation & éclairage", body?.findVenue === true && "Recherche d’un lieu", body?.findVendors === true && "Recherche de prestataires"].filter(Boolean).join(", "),
     message: clean(body?.message, 5000)
   }

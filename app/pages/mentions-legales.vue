@@ -23,6 +23,12 @@ useSeoMeta({ title: 'Mentions légales', description: 'Mentions légales du site
         <p>Vercel Inc., 440 N Barranca Avenue #4133, Covina, CA 91723, États-Unis. Assistance : <a href="https://vercel.com/help">vercel.com/help</a>.</p>
         <h2>Propriété intellectuelle</h2>
         <p>Les contenus du site sont protégés par les droits de leurs titulaires respectifs. Toute utilisation non autorisée est interdite, sous réserve des exceptions légales et licences applicables.</p>
+        <p>Crédits photographiques : certaines photographies d’illustration proviennent d’<a href="https://unsplash.com" target="_blank" rel="noopener">Unsplash</a> et sont utilisées selon la licence Unsplash.</p>
+        <h2>Médiation de la consommation</h2>
+        <p>Conformément aux articles L611-1 et suivants du Code de la consommation, le client consommateur peut recourir gratuitement au médiateur de la consommation suivant, après une réclamation écrite préalable restée sans solution :<br>
+          CM2C — Centre de la Médiation de la Consommation de Conciliateurs de Justice<br>
+          49 rue de Ponthieu, 75008 Paris<br>
+          Site internet : <a href="https://www.cm2c.net" target="_blank" rel="noopener">www.cm2c.net</a></p>
         <h2>Conditions générales de prestation</h2>
         <p><NuxtLink to="/conditions-generales">Consulter les conditions générales de prestation</NuxtLink>.</p>
         <h2>Données personnelles</h2>

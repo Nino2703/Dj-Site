@@ -1,6 +1,8 @@
 import { timingSafeEqual } from 'node:crypto'
 
 export default defineEventHandler(async (event) => {
+  // 5 essais par quart d'heure et par adresse IP
+  rateLimit(event, 'admin-login', 5, 15 * 60 * 1000)
   const { password } = await readBody<{ password?: string }>(event)
   const expected = useRuntimeConfig().adminPassword as string
   const a = Buffer.from(String(password || ''))
@@ -9,6 +11,7 @@ export default defineEventHandler(async (event) => {
     await new Promise(r => setTimeout(r, 600))
     throw createError({ statusCode: 401, statusMessage: 'Mot de passe incorrect' })
   }
-  setCookie(event, 'nino_admin', sessionToken(), { httpOnly: true, secure: !import.meta.dev, sameSite: 'lax', path: '/', maxAge: 60 * 60 * 24 * 30 })
+  clearRateLimit(event, 'admin-login')
+  setCookie(event, 'nino_admin', sessionToken(), { httpOnly: true, secure: !import.meta.dev, sameSite: 'lax', path: '/', maxAge: SESSION_MAX_AGE })
   return { ok: true }
 })
