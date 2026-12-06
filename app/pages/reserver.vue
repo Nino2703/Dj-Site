@@ -98,7 +98,7 @@ const submit = async () => {
             <span class="eyebrow">Demande envoyée</span>
             <h2 class="display title-md">Merci pour votre demande.</h2>
             <p class="lead">Je reviens vers vous très prochainement pour échanger sur votre événement.</p>
-            <p>Cette demande ne vaut pas réservation : la date est confirmée à la signature du devis et au versement de l’acompte.</p>
+            <p class="contact__signature">Nino</p>
             <NuxtLink to="/" class="btn">Retour à l'accueil<UiArrowIcon /></NuxtLink>
           </div>
 
@@ -297,7 +297,7 @@ a.contact__line:hover {
   margin: 0;
 }
 
-.contact__success p:not(.lead) {
+.contact__success .contact__signature {
   margin: 0;
   color: var(--muted);
   font-size: .9rem;
