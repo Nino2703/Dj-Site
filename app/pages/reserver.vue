@@ -96,8 +96,9 @@ const submit = async () => {
         <div id="reservation" class="contact__form-wrap">
           <div v-if="status === 'sent'" class="contact__success" role="status">
             <span class="eyebrow">Demande envoyée</span>
-            <h2 class="display title-md">Merci, votre message est bien arrivé.</h2>
-            <p class="lead">Je reviens vers vous très vite avec mes disponibilités pour votre date.</p>
+            <h2 class="display title-md">Merci pour votre demande.</h2>
+            <p class="lead">Je reviens vers vous très prochainement pour échanger sur votre événement.</p>
+            <p>Cette demande ne vaut pas réservation : la date est confirmée à la signature du devis et au versement de l’acompte.</p>
             <NuxtLink to="/" class="btn">Retour à l'accueil<UiArrowIcon /></NuxtLink>
           </div>
 
@@ -294,6 +295,12 @@ a.contact__line:hover {
 
 .contact__success .lead {
   margin: 0;
+}
+
+.contact__success p:not(.lead) {
+  margin: 0;
+  color: var(--muted);
+  font-size: .9rem;
 }
 
 @media (max-width: 900px) {
