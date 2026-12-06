@@ -95,12 +95,13 @@ export default defineEventHandler(async (event) => {
   ]
 
   const html = `
-    <div style="font-family:Georgia,serif;background:#0d0b09;color:#efe4d6;padding:32px">
-      <h1 style="font-weight:normal;font-style:italic;color:#e2c39f;margin:0 0 24px">Nouvelle demande de réservation</h1>
-      <table style="border-collapse:collapse;font-family:Arial,sans-serif;font-size:14px">
-        ${rows.map(([k, v]) => `<tr><td style="padding:6px 24px 6px 0;color:#b2a594">${k}</td><td style="padding:6px 0">${escapeHtml(v)}</td></tr>`).join('')}
+    <div style="font-family:Arial,Helvetica,sans-serif;background:#ffffff;color:#1f1c18;padding:28px 24px;max-width:640px">
+      <div style="font-size:10px;letter-spacing:3px;color:#b0894f;margin:0 0 6px">SITE NINO ARANGIO</div>
+      <h1 style="font-size:20px;font-weight:600;color:#1f1c18;margin:0 0 20px">Nouvelle demande de réservation</h1>
+      <table style="border-collapse:collapse;font-size:14px;width:100%;border-top:1px solid #e6e1d8">
+        ${rows.map(([k, v]) => `<tr><td style="padding:9px 24px 9px 0;color:#7a7268;border-bottom:1px solid #e6e1d8;width:38%">${k}</td><td style="padding:9px 0;border-bottom:1px solid #e6e1d8">${escapeHtml(v)}</td></tr>`).join('')}
       </table>
-      <p style="font-family:Arial,sans-serif;font-size:14px;line-height:1.6;margin-top:24px;white-space:pre-line">${escapeHtml(data.message)}</p>
+      <p style="font-size:14px;line-height:1.6;margin-top:20px;white-space:pre-line">${escapeHtml(data.message)}</p>
     </div>`
 
   try {

@@ -12,7 +12,6 @@ const visibleLinks = computed(() => navLinks.filter(link => !studioVisibility.va
       <div class="footer__brand">
         <NuxtLink to="/" class="footer__logo" aria-label="Accueil NINO ARANGIO"><img src="/images/logo-nino-navigation.svg" alt="NINO ARANGIO" width="220" height="75" loading="lazy" decoding="async"></NuxtLink>
         <p class="footer__tagline">{{ site.tagline }}</p>
-        <div class="footer__company"><span>{{ site.legal.name }} · EI</span><span>SIRET {{ site.legal.siret }}</span></div>
       </div>
 
       <nav class="footer__col" aria-label="Pied de page">

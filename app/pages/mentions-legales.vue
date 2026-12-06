@@ -20,7 +20,7 @@ useSeoMeta({ title: 'Mentions légales', description: 'Mentions légales du site
         <h2>Conception &amp; développement</h2>
         <p>Site créé par <a href="https://www.alerya.fr" target="_blank" rel="noopener">Alerya</a>.</p>
         <h2>Hébergement</h2>
-        <p>Vercel Inc., 440 N Barranca Avenue #4133, Covina, CA 91723, États-Unis. Assistance : <a href="https://vercel.com/help">vercel.com/help</a>.</p>
+        <p>Netlify, Inc., 101 2nd Street, San Francisco, CA 94105, États-Unis. Téléphone : +1 415 691 1573. Site : <a href="https://www.netlify.com" target="_blank" rel="noopener">www.netlify.com</a>.</p>
         <h2>Propriété intellectuelle</h2>
         <p>Les contenus du site sont protégés par les droits de leurs titulaires respectifs. Toute utilisation non autorisée est interdite, sous réserve des exceptions légales et licences applicables.</p>
         <p>Crédits photographiques : certaines photographies d’illustration proviennent d’<a href="https://unsplash.com" target="_blank" rel="noopener">Unsplash</a> et sont utilisées selon la licence Unsplash.</p>
