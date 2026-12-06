@@ -143,7 +143,7 @@ const submit = async () => {
             <label class="form__consent">
               <input v-model="form.consent" type="checkbox" required>
               <span>
-                J'accepte que mes informations soient utilisées pour répondre à ma demande.
+                Je reconnais avoir été informé du traitement de mes données pour répondre à ma demande de devis.
                 <NuxtLink to="/politique-confidentialite">En savoir plus</NuxtLink>
               </span>
             </label>
