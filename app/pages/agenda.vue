@@ -82,10 +82,10 @@ async function nativeShare(e:AgendaEvent) {
 onMounted(()=>{const e=upcoming.value.find(e=>e.id===route.query.event && e.visibility==='public'); if(e) void openEvent(e)})
 const references: {name:string;logo?:string;dark?:boolean;keyWhite?:boolean;whiteDark?:boolean}[] = [
   {
-    "name": "B4 Sauna Club", "logo": "https://static.wixstatic.com/media/12abf6_4d0eeb652e654eeb8cc80356e87b9a9d~mv2.png"
+    "name": "B4 Sauna Club", "logo": "/logos/b4-sauna-club"
   },
   {
-    "name": "Dockside", "logo": "https://www.dock-side.fr/images/2025/07/16/logo-rs-blanc.png"
+    "name": "Dockside", "logo": "/logos/dockside"
   },
   {
     "name": "Les Nantais", "logo": "/images/nantais.svg"
@@ -95,24 +95,24 @@ const references: {name:string;logo?:string;dark?:boolean;keyWhite?:boolean;whit
   },
   {
     "name": "Praja · Gallipoli", "keyWhite": true,
-    "logo": "https://images.xceed.me/clubs/logos/praja-gallipoli-club-gallipoli-xceed-logo-a4e9.jpg?ar=1%3A1&fm=auto&h=1920&q=90&w=1920"
+    "logo": "/logos/praja"
   },
   {
-    "name": "Pura Vita Beach Resort · Pachino", "logo": "https://puravitabeachresort.com/media/2023/05/new_white.svg"
+    "name": "Pura Vita Beach Resort · Pachino", "logo": "/logos/pura-vita"
   },
   {
     "name": "L’Éros · Cap d’Agde", "logo": "/images/eros.svg", "whiteDark": true
   },
   {
-    "name": "La Fraterne", "logo": "https://www.lafraterne.fr/wp-content/uploads/Fraterne-neg1-300x110.png", "whiteDark": true
+    "name": "La Fraterne", "logo": "/logos/la-fraterne", "whiteDark": true
   },
   {
     "name": "Le Graslin de Folie",
-    "logo": "https://graslindefolie.fr/wp-content/uploads/2023/03/le-graslin-de-folie-bar-pub-nantes-logo-blanc.png",
+    "logo": "/logos/graslin-de-folie",
     "dark": true
   },
   {
-    "name": "Atlantic Beach · La Baule", "logo": "https://static.wixstatic.com/media/def432_ce749f6bc8f9429cac2419e087c1b55b~mv2.png"
+    "name": "Atlantic Beach · La Baule", "logo": "/logos/atlantic-beach"
   },
   {
     "name": "Le Corneille", "logo": "/images/corneille.svg"
@@ -125,23 +125,23 @@ const references: {name:string;logo?:string;dark?:boolean;keyWhite?:boolean;whit
   },
   {
     "name": "Ruin Bar",
-    "logo": "https://ruinbarbouffay.fr/wp-content/uploads/2022/03/cropped-logo-R-04-1024x504.png"
+    "logo": "/logos/ruin-bar"
   },
   {
     "name": "La Ribouldingue", "logo": "/images/ribouldingue.svg"
   },
-  {"name":"Restaurant Lucciola · Nantes","logo":"https://lucciola-trattoria.com/wp-content/uploads/2023/09/LUCCIOLA_LUCIOLE_BLANC_PNG.png"},
-  {"name":"Giorgio Ristorante · Nantes","logo":"https://giorgio-restaurant-nantes.fr/wp-content/uploads/2020/06/logo-giorgio-ristorante@4x-300x300.png"},
-  {"name":"Bateaux Nantais · Nantes","logo":"https://bateaux-nantais.fr/assets/front/images/logo-bateaux-nantais-carre.png"},
+  {"name":"Restaurant Lucciola · Nantes","logo":"/logos/lucciola"},
+  {"name":"Giorgio Ristorante · Nantes","logo":"/logos/giorgio"},
+  {"name":"Bateaux Nantais · Nantes","logo":"/logos/bateaux-nantais"},
   {
     "name": "Hyundai Saint-Nazaire",
-    "logo": "https://upload.wikimedia.org/wikipedia/commons/4/44/Hyundai_Motor_Company_logo.svg"
+    "logo": "/logos/hyundai"
   },
   {
-    "name": "Pride de Nantes · Char B4 Sauna Club", "logo": "https://app.assoconnect.com/services/storage?id=4839355&type=picture&secret=nHvrrFDb8cZNkrHMIsMANGDncqu1rVXbJyPp8DW4&timestamp=1776707686", "keyWhite": true, "whiteDark": true
+    "name": "Pride de Nantes · Char B4 Sauna Club", "logo": "/logos/pride-b4", "keyWhite": true, "whiteDark": true
   },
   {
-    "name": "Lido San Lorenzo · Noto", "logo": "https://www.lidosanlorenzo.it/wp-content/uploads/2025/04/logo@white.png"
+    "name": "Lido San Lorenzo · Noto", "logo": "/logos/lido-san-lorenzo"
   },
   {
     "name": "Les Krapados", "logo": "/images/krapados-original.png"
