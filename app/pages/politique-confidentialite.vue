@@ -1,91 +1,35 @@
 <script setup lang="ts">
 import { site } from '~/data/site'
-
-useSeoMeta({
-  title: 'Politique de confidentialité',
-  description: `Comment ${site.name} traite les données personnelles transmises via le site.`,
-  robots: 'noindex, follow'
-})
+useSeoMeta({ title: 'Politique de confidentialité', description: 'Protection des données personnelles sur le site Nino Arangio.', robots: 'noindex, follow' })
 </script>
-
 <template>
   <div>
     <UiPageHero eyebrow="Informations" title="Politique de confidentialité" />
-    <section class="section">
-      <div class="container legal">
-        <h2>Responsable du traitement</h2>
-        <p>
-          {{ site.legal.name }}, entrepreneur individuel, {{ site.legal.address }}, joignable à l'adresse
-          <a :href="`mailto:${site.email}`">{{ site.email }}</a>.
-        </p>
-
-        <h2>Données collectées</h2>
-        <p>
-          Via le formulaire de réservation : nom, adresse e-mail, téléphone (facultatif), type et date de l'événement,
-          lieu, nombre d'invités et contenu de votre message.
-        </p>
-
-        <h2>Finalité et base légale</h2>
-        <p>
-          Ces données servent uniquement à répondre à votre demande et à établir un devis. Le traitement repose sur
-          votre consentement, donné en cochant la case du formulaire.
-        </p>
-
-        <h2>Destinataires</h2>
-        <p>
-          Les données sont destinées exclusivement à {{ site.name }}. Elles transitent par notre prestataire d'envoi
-          d'e-mails (Resend) et ne sont jamais vendues ni cédées à des tiers.
-        </p>
-
-        <h2>Durée de conservation</h2>
-        <p>
-          Les demandes sans suite sont conservées au maximum 3 ans après le dernier contact. Les données liées à une
-          prestation sont conservées pendant la durée légale applicable aux documents comptables.
-        </p>
-
-        <h2>Vos droits</h2>
-        <p>
-          Vous disposez d'un droit d'accès, de rectification, d'effacement, d'opposition et de portabilité de vos
-          données. Pour l'exercer, écrivez à <a :href="`mailto:${site.email}`">{{ site.email }}</a>. Vous pouvez
-          également introduire une réclamation auprès de la CNIL (cnil.fr).
-        </p>
-
-        <h2>Cookies</h2>
-        <p>
-          Ce site n'utilise aucun cookie de mesure d'audience ni de publicité. Si un outil de suivi est ajouté par la
-          suite, un bandeau vous demandera votre accord au préalable.
-        </p>
-      </div>
-    </section>
+    <section class="section"><div class="container legal">
+      <h2>Responsable du traitement</h2>
+      <p>{{ site.legal.name }}, entrepreneur individuel, {{ site.legal.address }}. Contact : <a :href="'mailto:' + site.email">{{ site.email }}</a>.</p>
+      <h2>Données et finalités</h2>
+      <p>Le formulaire recueille votre nom, e-mail, type et date de l’événement (obligatoires), téléphone, lieu, besoins complémentaires (sonorisation et éclairage, recherche de lieu ou de prestataires) et message (facultatifs). Ces informations servent à répondre, vérifier les disponibilités et préparer un devis. Sans les champs obligatoires, la demande ne peut être traitée. Évitez de transmettre des données sensibles ou des informations inutiles sur des tiers.</p>
+      <h2>Bases légales</h2>
+      <p>Les demandes de devis des particuliers relèvent des mesures précontractuelles prises à leur demande (article 6.1.b du RGPD). Les autres échanges, notamment avec les interlocuteurs professionnels, reposent sur l’intérêt légitime à répondre aux demandes (article 6.1.f). Les obligations comptables relèvent de la loi (article 6.1.c).</p>
+      <h2>Destinataires</h2>
+      <p>Les demandes sont adressées à Nino Arangio par Google Workspace (messagerie Gmail et SMTP). Vercel héberge le site. Les prestataires techniques traitent les données nécessaires à leurs services, y compris les journaux techniques. Les données ne sont pas vendues. Toute transmission à un prestataire événementiel est limitée aux besoins convenus avec le client.</p>
+      <h2>Transferts internationaux</h2>
+      <p>Les fournisseurs techniques peuvent traiter des données hors de l’Espace économique européen. Les transferts soumis au RGPD doivent être encadrés par des garanties appropriées, notamment une décision d’adéquation ou des clauses contractuelles types selon les circonstances. Les informations sur les garanties applicables peuvent être demandées à notre adresse de contact.</p>
+      <h2>Conservation</h2>
+      <p>Les demandes sans suite ont vocation à être supprimées au plus tard trois ans après le dernier échange. Les données contractuelles sont conservées selon les besoins d’exécution du contrat et de défense des droits. Les pièces comptables sont conservées dix ans lorsque cette obligation s’applique. Les journaux techniques sont conservés selon les nécessités de sécurité et les paramètres des prestataires.</p>
+      <h2>Vos droits</h2>
+      <p>Vous pouvez demander l’accès, la rectification, l’effacement ou la limitation du traitement de vos données et, selon la base légale, vous opposer au traitement ou demander la portabilité. Écrivez à <a :href="'mailto:' + site.email">{{ site.email }}</a>. Vous pouvez également adresser une réclamation à la <a href="https://www.cnil.fr/fr/plaintes">CNIL</a>.</p>
+      <h2>Cookies et ressources externes</h2>
+      <p>Un cookie de session est nécessaire à l’administration du site. Des images ou ressources externes peuvent transmettre des informations techniques, notamment votre adresse IP, à leurs fournisseurs. Les liens vers les réseaux sociaux et plateformes musicales ouvrent des services soumis à leurs propres politiques. Les traceurs non nécessaires, s’ils sont activés, doivent être soumis à votre choix préalable.</p>
+      <p>Dernière mise à jour : 6 décembre 2026.</p>
+    </div></section>
   </div>
 </template>
-
 <style scoped>
-.legal {
-  max-width: 820px;
-  color: var(--muted);
-}
-
-.legal h2 {
-  margin: 28px 0 10px;
-  font-family: var(--font-display);
-  font-style: italic;
-  font-weight: 400;
-  font-size: 1.3rem;
-  color: var(--cream);
-}
-
-.legal h2:first-child {
-  margin-top: 0;
-}
-
-.legal p {
-  margin: 0 0 12px;
-}
-
-.legal a {
-  color: var(--gold);
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
+.legal { max-width: 820px; color: var(--muted); }
+.legal h2 { margin: 28px 0 10px; font-family: var(--font-display); font-style: italic; font-weight: 400; font-size: 1.3rem; color: var(--cream); }
+.legal h2:first-child { margin-top: 0; }
+.legal p, .legal li { margin: 0 0 12px; }
+.legal a { color: var(--gold); text-decoration: underline; text-underline-offset: 3px; }
 </style>
