@@ -122,6 +122,21 @@ export default defineEventHandler(async (event) => {
       subject: `Réservation — ${data.eventType} le ${dateFr} (${data.name})`,
       html
     })
+
+    // Confirmation au client (un échec ici n'annule pas la demande déjà transmise à Nino)
+    try {
+      const confirmation = confirmationEmail({ name: data.name, eventType: data.eventType, dateFr, place: data.place, needs: data.needs })
+      await transporter.sendMail({
+        from: `"Nino Arangio" <${config.smtpUser}>`,
+        to: data.email,
+        replyTo: config.contactTo,
+        subject: confirmation.subject,
+        html: confirmation.html,
+        text: confirmation.text
+      })
+    } catch (error) {
+      console.error('[contact] Échec de l’e-mail de confirmation au client', error)
+    }
   } catch (error) {
     console.error('[contact] Échec de l’envoi SMTP', error)
     throw createError({
