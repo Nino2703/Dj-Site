@@ -25,7 +25,18 @@ export default defineNuxtConfig({
   // @nuxtjs/seo regroupe : sitemap, robots, schema-org, og-image et seo-utils.
   // -> canonical + og:url générés automatiquement sur chaque page (site.url + route),
   //    robots.txt généré à partir de public/_robots.txt avec la ligne Sitemap.
-  modules: ['@nuxt/image', '@nuxtjs/seo'],
+  modules: ['@nuxt/image', '@nuxtjs/seo', '@nuxt/fonts'],
+
+  // Polices téléchargées au moment de la construction et servies par le site lui-même
+  // (plus d'appel aux serveurs de Google chez les visiteurs). Mêmes graisses qu'avant.
+  fonts: {
+    defaults: { styles: ['normal'], subsets: ['latin', 'latin-ext'] },
+    families: [
+      { name: 'Arimo', provider: 'google', weights: [400, 500, 600, 700], global: true },
+      { name: 'Montserrat', provider: 'google', weights: [400, 500, 600], global: true },
+      { name: 'Red Hat Display', provider: 'google', weights: [400, 500, 600, 700], global: true }
+    ]
+  },
 
   site: {
     url: site.url,
@@ -102,12 +113,6 @@ export default defineNuxtConfig({
         { name: 'twitter:card', content: 'summary_large_image' }
       ],
       link: [
-        { rel: 'preconnect', href: 'https://fonts.googleapis.com' },
-        { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossorigin: '' },
-        {
-          rel: 'stylesheet',
-          href: 'https://fonts.googleapis.com/css2?family=Arimo:wght@400;500;600;700&family=Montserrat:wght@400;500;600&family=Red+Hat+Display:wght@400;500;600;700&display=swap'
-        },
         { rel: 'icon', type: 'image/svg+xml', sizes: 'any', href: '/favicon.svg?v=2' },
         { rel: 'apple-touch-icon', sizes: '180x180', href: '/apple-touch-icon.png' },
         { rel: 'manifest', href: '/site.webmanifest' }

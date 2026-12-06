@@ -19,10 +19,10 @@ export const site = {
   zone: 'France & Europe',
   instagram: 'https://www.instagram.com/ninoarangiodj/',
   soundcloud: 'https://soundcloud.com/nino-arangio',
-  spotify: 'https://open.spotify.com/search/nino%20arangio',
+  spotify: 'https://open.spotify.com/artist/3sJx34XcxHbO4agY8yoKBm',
   mixcloud: 'https://www.mixcloud.com/ninoarangiodj/',
   youtube: 'https://www.youtube.com/channel/UCqk5V1Y7k4E2_K4wbETOt3Q',
-  appleMusic: 'https://music.apple.com/us/album/renaissance-extended-single/1807298509'
+  appleMusic: 'https://music.apple.com/fr/artist/nino-arangio/1796822190'
 }
 
 // Photos libres de droits (licence Unsplash : usage commercial autorisé, attribution non obligatoire).
@@ -106,7 +106,7 @@ export const steps = [
 // Déposer les fichiers audio dans public/audio/ (mp3).
 // Si un fichier est absent, le lecteur affiche « Extrait bientôt disponible ».
 export const mixes = [
-  { title: 'Renaissance', subtitle: 'House', duration: '4:03', src: '/audio/renaissance.mp3', cover: '', url: site.appleMusic },
+  { title: 'Renaissance', subtitle: 'House', duration: '4:03', src: '/audio/renaissance.mp3', cover: '', url: 'https://music.apple.com/fr/album/renaissance-extended-single/1807298509' },
   { title: 'Again (Extended Version)', subtitle: 'House', duration: '5:16', src: '/audio/again-extended-mix.mp3', cover: '', url: site.youtube },
   { title: 'Your Love (Original Mix)', subtitle: 'House', duration: '2:29', src: '/audio/your-love-original-mix.mp3', cover: '', url: site.youtube },
   { title: 'Read Your Mind (Extended)', subtitle: 'House', duration: '3:39', src: '/audio/read-your-mind-extended.mp3', cover: '', url: site.youtube },
