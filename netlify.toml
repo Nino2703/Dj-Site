@@ -1,0 +1,15 @@
+# Configuration Netlify (Nuxt détecte Netlify automatiquement au moment de la construction)
+
+[build]
+  command = "npm run build"
+  publish = "dist"
+  # Pas de nouvelle mise en ligne quand seuls les contenus publiés depuis l'admin changent
+  # (content/ et public/uploads/ sont relus en direct depuis GitHub par le site).
+  # Chaque mise en ligne coûte des crédits sur la formule gratuite : on les économise.
+  ignore = """
+    if [ -z "$CACHED_COMMIT_REF" ] || [ "$CACHED_COMMIT_REF" = "$COMMIT_REF" ]; then exit 1; fi;
+    git diff --quiet "$CACHED_COMMIT_REF" "$COMMIT_REF" -- . ':(exclude)content' ':(exclude)public/uploads'
+  """
+
+[build.environment]
+  NODE_VERSION = "22"
