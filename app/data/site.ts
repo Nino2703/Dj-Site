@@ -6,7 +6,7 @@
 export const site = {
   name: 'NINO ARANGIO',
   // À COMPLÉTER : nom de domaine définitif
-  url: 'https://dj-site-rho.vercel.app',
+  url: 'https://ninoarangio.com',
   description:
     'DJ et producteur basé à Nantes : DJ sets sur mesure pour bars, clubs, mariages et événements d’entreprise, en Loire-Atlantique, en France et en Europe.',
   tagline: 'DJ & producteur · Une culture musicale sans frontières',
