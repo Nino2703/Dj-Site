@@ -8,7 +8,7 @@ export const site = {
   // À COMPLÉTER : nom de domaine définitif
   url: 'https://dj-site-rho.vercel.app',
   description:
-    'NINO ARANGIO, DJ et producteur à Nantes et sur la côte Atlantique. DJ sets sur mesure pour établissements, mariages et événements professionnels, en France et en Europe.',
+    'DJ et producteur basé à Nantes : DJ sets sur mesure pour bars, clubs, mariages et événements d’entreprise, en Loire-Atlantique, en France et en Europe.',
   tagline: 'DJ & producteur · Une culture musicale sans frontières',
   signature: 'NINO ARANGIO',
   legal: { name: 'Antonino Arangio', status: 'Entrepreneur individuel (EI)', siren: '984 850 610', siret: '984 850 610 00010', ape: '9329Z — Autres activités récréatives et de loisirs', address: '5 impasse Sainte-Marguerite, 44800 Saint-Herblain', startDate: '21 février 2024' },

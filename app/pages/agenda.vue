@@ -3,7 +3,7 @@ import { CalendarDays, ChevronRight, X, MapPin, Clock, Navigation, Share2, Copy,
 import type { AgendaEvent } from '~/data/agenda'
 const {data:studio}=await useStudioContent()
 const agendaEvents=computed(()=>studio.value?.events||[])
-useSeoMeta({ title: 'Agenda & Booking', description: 'Retrouvez les prochaines dates de NINO ARANGIO et réservez un DJ set.' })
+useSeoMeta({ title: 'Agenda & Booking', description: 'Prochaines dates de NINO ARANGIO, DJ à Nantes : soirées en club, bars et événements. Consultez l’agenda et réservez votre date pour un DJ set.' })
 const route = useRoute()
 const requestUrl = useRequestURL()
 const sharedEvent = computed(() => agendaEvents.value.find(e => e.id === route.query.event && e.visibility === 'public'))
