@@ -29,7 +29,8 @@ watch(open, (value) => {
 
 const closeMenu = () => { open.value = false }
 
-const isActive = (to: string) => to === '/' ? route.path === '/' : route.path === to || route.path.startsWith(to + '/')
+const basePath = computed(() => stripLang(route.path))
+const isActive = (to: string) => to === '/' ? basePath.value === '/' : basePath.value === to || basePath.value.startsWith(to + '/')
 const { data: studioVisibility } = useStudioContent()
 const visibleLinks = computed(() => navLinks.filter(link => !studioVisibility.value?.hiddenPages?.includes(link.to)))
 </script>
@@ -53,6 +54,8 @@ const visibleLinks = computed(() => navLinks.filter(link => !studioVisibility.va
           {{ link.label }}
         </NuxtLink>
       </nav>
+
+      <LayoutLangSwitch variant="header" />
 
       <NuxtLink v-if="!studioVisibility?.hiddenPages?.includes('/reserver')" to="/reserver" class="header-contact" :class="{ 'is-active': isActive('/reserver') }" :aria-current="isActive('/reserver') ? 'page' : undefined"><span class="header-contact-label">CONTACTER</span></NuxtLink>
 
@@ -87,6 +90,7 @@ const visibleLinks = computed(() => navLinks.filter(link => !studioVisibility.va
           Contacter
           <UiArrowIcon />
         </NuxtLink>
+        <LayoutLangSwitch variant="menu" />
       </div>
     </Transition>
   </header>

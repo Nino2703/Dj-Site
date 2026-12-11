@@ -26,21 +26,23 @@ function repeatSoundtrack() {
 }
 let audioRequest = 0
 let autoAllowed = true
+// Les navigateurs (surtout sur téléphone) interdisent le son tant que le visiteur n'a pas touché la page :
+// la musique démarre donc au premier contact (toucher, clic ou touche), même pendant un défilement.
+const GESTURES = ['pointerup', 'touchend', 'click', 'keydown'] as const
 function removeGestureFallback() {
-  document.removeEventListener('click', firstInteraction)
-  document.removeEventListener('keydown', firstInteraction)
+  GESTURES.forEach(type => document.removeEventListener(type, firstInteraction, true))
 }
 function firstInteraction(event: Event) {
   if (!event.isTrusted || !autoAllowed) return
   if (event instanceof KeyboardEvent && (event.repeat || !['Enter',' '].includes(event.key))) return
+  if (event instanceof PointerEvent && event.pointerType === 'mouse') return
   if (event.target instanceof Element && event.target.closest('a,button,input,textarea,select,[role=button],#mixes')) return
   removeGestureFallback()
   if (!soundOn.value) void startSound()
 }
 function enableGestureFallback() {
   if (!autoAllowed) return
-  document.addEventListener('click', firstInteraction)
-  document.addEventListener('keydown', firstInteraction)
+  GESTURES.forEach(type => document.addEventListener(type, firstInteraction, { capture: true, passive: true }))
 }
 let idleTimer: ReturnType<typeof setTimeout> | undefined
 function stopSound(remember = false) {

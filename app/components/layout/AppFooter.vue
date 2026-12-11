@@ -38,6 +38,7 @@ const visibleLinks = computed(() => navLinks.filter(link => !studioVisibility.va
         <NuxtLink to="/politique-confidentialite">Confidentialité</NuxtLink>
         <NuxtLink to="/conditions-generales">Conditions générales</NuxtLink>
         <a href="https://www.alerya.fr" target="_blank" rel="noopener">Site créé par Alerya</a>
+        <LayoutLangSwitch variant="footer" />
       </div>
     </div>
   </footer>

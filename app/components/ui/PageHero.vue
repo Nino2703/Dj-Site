@@ -4,7 +4,7 @@ import { ArrowDown } from 'lucide-vue-next'
 const props = defineProps<{ eyebrow: string; title: string; intro?: string; tagline?: string; image?: keyof typeof photos; scrollLabel?: string; scrollTarget?: string }>()
 const route = useRoute()
 const byPath: Record<string, keyof typeof photos> = {'/presentation':'portrait','/prestations':'private','/mixes':'hero','/agenda':'stage','/reserver':'ibiza','/mentions-legales':'stage','/politique-confidentialite':'stage'}
-const imageKey = computed(() => props.image || byPath[route.path] || 'club')
+const imageKey = computed(() => props.image || byPath[stripLang(route.path)] || 'club')
 const photo = computed(() => photos[imageKey.value])
 </script>
 

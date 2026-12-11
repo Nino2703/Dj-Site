@@ -22,6 +22,21 @@ export default defineNuxtConfig({
 
   css: ['~/assets/css/main.css'],
 
+  // Versions traduites : chaque page existe aussi sous /en, /it et /es (mêmes composants,
+  // texte traduit à l'affichage par app/i18n). L'administration reste en français.
+  hooks: {
+    'pages:extend'(pages) {
+      const extra: typeof pages = []
+      for (const page of pages) {
+        if (page.path.startsWith('/admin')) continue
+        for (const l of ['en', 'it', 'es']) {
+          extra.push({ ...page, name: page.name ? `${page.name}___${l}` : undefined, path: page.path === '/' ? `/${l}` : `/${l}${page.path}` })
+        }
+      }
+      pages.push(...extra)
+    }
+  },
+
   // @nuxtjs/seo regroupe : sitemap, robots, schema-org, og-image et seo-utils.
   // -> canonical + og:url générés automatiquement sur chaque page (site.url + route),
   //    robots.txt généré à partir de public/_robots.txt avec la ligne Sitemap.
@@ -50,7 +65,7 @@ export default defineNuxtConfig({
     // Visibility is published at runtime; do not serve a stale sitemap.
     cacheMaxAgeSeconds: 0,
     // /contact est une simple redirection vers /reserver ou /agenda
-    exclude: ['/contact', '/admin/**']
+    exclude: ['/contact', '/admin/**', '/en/contact', '/it/contact', '/es/contact']
   },
 
   // On utilise notre propre image OG statique (public/og-image-v2.jpg).

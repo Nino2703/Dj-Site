@@ -5,7 +5,7 @@ import { events, photos, steps } from '~/data/site'
 withDefaults(defineProps<{ showProcess?: boolean }>(), { showProcess: true })
 const icons = { disc: Disc3, sun: Sun, wine: Wine } as const
 const route = useRoute()
-const isPreview = computed(() => route.path === '/')
+const isPreview = computed(() => stripLang(route.path) === '/')
 const serviceCopy = {
   etablissement: { types: 'Bars · Restaurants · Discothèques · Beach clubs', preview: 'Bars, restaurants, discothèques et beach clubs.', paragraphs: ['Nino accompagne les établissements dans leur programmation musicale, à l’occasion de rendez-vous réguliers, de soirées thématiques ou d’événements ponctuels.', 'Du set lounge en terrasse à une soirée clubbing, sa culture musicale lui permet de proposer une programmation en accord avec l’identité de l’établissement, sa clientèle et les différents temps forts de la journée ou de la soirée.'] },
   professionnel: { types: 'Soirées d’entreprise · Inaugurations · Lancements de collection · Cocktails · Séminaires', preview: 'Cocktails, inaugurations et soirées d’entreprise.', paragraphs: ['La musique contribue pleinement à l’ambiance et à l’identité d’un événement professionnel.', 'Nino adapte sa programmation au format de l’événement, à l’image de l’entreprise et aux attentes des organisateurs. D’une ambiance musicale discrète lors d’un cocktail à un DJ set plus festif, il accompagne les différents temps forts de l’événement.'] },

@@ -9,7 +9,7 @@ const platforms = [
   { name: 'SoundCloud', url: site.soundcloud, icon: Cloud }
 ]
 const route = useRoute()
-const isPreview = computed(() => route.path === '/')
+const isPreview = computed(() => stripLang(route.path) === '/')
 const visibleMixes = computed(() => isPreview.value ? mixes.slice(0,2) : mixes)
 const audio = ref<HTMLAudioElement | null>(null)
 const selected = ref(-1)

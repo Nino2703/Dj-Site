@@ -1,11 +1,12 @@
 <script setup lang="ts">
 import { site } from '~/data/site'
 useSeoMeta({ title: 'Politique de confidentialité', description: 'Protection des données personnelles sur le site Nino Arangio.', robots: 'noindex, follow' })
+const isTranslated = computed(() => langOf(useRoute().path) !== 'fr')
 </script>
 <template>
   <div>
     <UiPageHero eyebrow="Informations" title="Politique de confidentialité" />
-    <section class="section"><div class="container legal">
+    <section class="section"><div class="container legal"><p v-if="isTranslated" class="legal-note">Traduction fournie à titre informatif : seule la version française fait foi.</p>
       <h2>Responsable du traitement</h2>
       <p>{{ site.legal.name }}, entrepreneur individuel, {{ site.legal.address }}. Contact : <a :href="'mailto:' + site.email">{{ site.email }}</a>.</p>
       <h2>Données et finalités</h2>
@@ -27,6 +28,7 @@ useSeoMeta({ title: 'Politique de confidentialité', description: 'Protection de
   </div>
 </template>
 <style scoped>
+.legal-note{font-size:.85rem;font-style:italic;color:var(--muted);margin:0 0 24px}
 .legal { max-width: 820px; color: var(--muted); }
 .legal h2 { margin: 28px 0 10px; font-family: var(--font-display); font-style: italic; font-weight: 400; font-size: 1.3rem; color: var(--cream); }
 .legal h2:first-child { margin-top: 0; }

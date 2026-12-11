@@ -1,6 +1,8 @@
 <script setup lang="ts">
 const route = useRoute()
 const isAdmin = computed(() => route.path === "/admin" || route.path.startsWith("/admin/"))
+const lang = computed(() => langOf(route.path))
+useHead({ htmlAttrs: { lang } })
 </script>
 
 <template>

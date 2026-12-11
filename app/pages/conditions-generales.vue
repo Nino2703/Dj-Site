@@ -1,10 +1,11 @@
 <script setup lang="ts">
 import { site } from '~/data/site'
 useSeoMeta({ title: 'Conditions générales de prestation', robots: 'noindex, follow' })
+const isTranslated = computed(() => langOf(useRoute().path) !== 'fr')
 </script>
 <template><div>
 <UiPageHero eyebrow="Informations" title="Conditions générales de prestation" />
-<section class="section"><div class="container legal">
+<section class="section"><div class="container legal"><p v-if="isTranslated" class="legal-note">Traduction fournie à titre informatif : seule la version française fait foi.</p>
 <h2>1. Prestataire et objet</h2><p>{{ site.legal.name }}, entrepreneur individuel, SIRET {{ site.legal.siret }}, {{ site.legal.address }}. Contact : <a :href="'mailto:' + site.email">{{ site.email }}</a> — 06 84 75 99 78. Les conditions concernent les prestations DJ pour particuliers et professionnels ; les prestations complémentaires sont définies au devis.</p>
 <h2>2. Devis et réservation</h2><p>La demande de contact ne vaut pas réservation. Le devis précise la date, le lieu, les horaires, les prestations, le prix total applicable et les frais éventuels. La réservation est confirmée après signature du devis et encaissement d’un acompte de 30 % du prix total, sauf modalités différentes convenues par écrit. Le solde de 70 % est payable à l’échéance indiquée au devis.</p>
 <h2>3. Préparation et conditions techniques</h2><p>Les parties conviennent des horaires, de l’ambiance musicale et des moyens techniques nécessaires. Le client communique les contraintes du lieu, garantit les accès et les conditions de sécurité nécessaires. Les heures supplémentaires et prestations non prévues nécessitent un accord préalable sur leur prix.</p>
@@ -16,6 +17,7 @@ useSeoMeta({ title: 'Conditions générales de prestation', robots: 'noindex, fo
 <h2>9. Données personnelles</h2><p>Les informations relatives au traitement des données figurent dans la <NuxtLink to="/politique-confidentialite">politique de confidentialité</NuxtLink>.</p>
 </div></section></div></template>
 <style scoped>
+.legal-note{font-size:.85rem;font-style:italic;color:var(--muted);margin:0 0 24px}
 .legal { max-width: 820px; color: var(--muted); }
 .legal h2 { margin: 28px 0 10px; font-family: var(--font-display); font-style: italic; font-weight: 400; font-size: 1.3rem; color: var(--cream); }
 .legal h2:first-child { margin-top: 0; }

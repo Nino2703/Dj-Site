@@ -15,7 +15,7 @@ export default defineNuxtPlugin(async (nuxtApp) => {
     }
     const css = themeCss(edits.value?.theme)
     if (css) useHead({ style: [{ key: 'ed-theme', innerHTML: css }] })
-    if (!editMode && !route.path.startsWith('/admin') && hasEditsFor(edits.value, route.path)) {
+    if (!editMode && !route.path.startsWith('/admin') && hasEditsFor(edits.value, stripLang(route.path))) {
       useHead({ htmlAttrs: { class: 'ed-pending' } })
     }
     return
@@ -33,7 +33,7 @@ export default defineNuxtPlugin(async (nuxtApp) => {
 
   const run = () => {
     try {
-      if (!location.pathname.startsWith('/admin')) applyAll(edits.value, location.pathname)
+      if (!location.pathname.startsWith('/admin')) applyAll(edits.value, stripLang(location.pathname))
     } finally {
       document.documentElement.classList.remove('ed-pending')
     }
