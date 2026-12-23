@@ -30,7 +30,9 @@ export default defineNuxtConfig({
       for (const page of pages) {
         if (page.path.startsWith('/admin')) continue
         for (const l of ['en', 'it', 'es']) {
-          extra.push({ ...page, name: page.name ? `${page.name}___${l}` : undefined, path: page.path === '/' ? `/${l}` : `/${l}${page.path}` })
+          // Pas de « ___ » dans le nom : le module sitemap y verrait @nuxtjs/i18n et retirerait
+          // les pages françaises du plan du site.
+          extra.push({ ...page, name: page.name ? `${page.name}--${l}` : undefined, path: page.path === '/' ? `/${l}` : `/${l}${page.path}` })
         }
       }
       pages.push(...extra)
@@ -64,8 +66,13 @@ export default defineNuxtConfig({
     autoLastmod: true,
     // Visibility is published at runtime; do not serve a stale sitemap.
     cacheMaxAgeSeconds: 0,
-    // /contact est une simple redirection vers /reserver ou /agenda
-    exclude: ['/contact', '/admin/**', '/en/contact', '/it/contact', '/es/contact']
+    // /contact est une simple redirection vers /reserver ou /agenda.
+    // Les pages légales sont en noindex : les annoncer à Google dans le plan du site serait contradictoire.
+    exclude: [
+      '/admin/**',
+      ...['', '/en', '/it', '/es'].flatMap(l =>
+        ['/contact', '/mentions-legales', '/conditions-generales', '/politique-confidentialite'].map(p => l + p))
+    ]
   },
 
   // On utilise notre propre image OG statique (public/og-image-v2.jpg).
